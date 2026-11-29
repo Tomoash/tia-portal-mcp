@@ -21,6 +21,8 @@ Installation, first steps with ten ready-made prompts, what TIA MCP can do and h
 - [TIA MCP User Guide 2.22.0 (English, PDF)](docs/TIA-MCP-User-Guide-2.22.0-en.pdf)
 - [TIA MCP – návod 2.22.0 (Czech, PDF)](docs/TIA-MCP-Navod-2.22.0-cs.pdf)
 
+Both PDFs are also attached to the [2.22.0 release](https://github.com/Tomoash/tia-portal-mcp/releases/tag/v2.22.0).
+
 What it can do, with screenshots: [docs/FEATURES.md](docs/FEATURES.md)
 
 > This repository holds the public documentation, the tool reference and the issue tracker.
@@ -153,7 +155,8 @@ The licence is bound to the workstation and verified offline. Updates are digita
 
 - Bugs and feature requests: open an issue in this repository. Do not attach customer projects or passwords.
 - Licences: <licence@benesl-automation.cz>
-- Release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
+- Release notes: [GitHub releases](https://github.com/Tomoash/tia-portal-mcp/releases), [CHANGELOG.md](CHANGELOG.md),
+  <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
 ## Trademarks
 
