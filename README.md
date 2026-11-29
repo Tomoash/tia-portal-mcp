@@ -1,0 +1,148 @@
+# TIA MCP – MCP server for Siemens TIA Portal
+
+TIA MCP connects AI agents (Claude, ChatGPT, Gemini, GitHub Copilot, Cursor and others) to a live project in
+Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe the task in plain language and the
+agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
+documentation.
+
+- **488 tools** in version 2.22.0, 217 of them can change the project, the rest only read
+- Runs **locally on your Windows computer**, next to TIA Portal
+- **Every write is backed up first**, logged and can be rolled back
+- Reading and analysis are **free**; writing needs a PRO licence (free 7-day trial)
+
+Website and documentation: <https://benesl-automation.cz/en/tia-mcp/>
+
+> This repository holds the public documentation, the tool reference and the issue tracker.
+> TIA MCP is a commercial product; its source code is not published here.
+
+## Requirements
+
+- Windows 10 or 11 (64-bit)
+- TIA Portal V17 to V21.1 with TIA Openness installed
+- Windows user in the "Siemens TIA Openness" group (the installer adds you)
+- An MCP client, or the built-in web interface with a local model
+
+On a Mac or Linux, use a Windows virtual machine with TIA Portal and TIA MCP.
+
+## Install
+
+1. Download the installer from <https://benesl-automation.cz/licence/> (the SHA-256 checksum is next to the link).
+2. Run it and choose "Install for me only". No administrator rights and no Python are needed.
+3. Pick your AI clients. The installer writes only its own `tia-portal` entry and backs up the original file.
+4. Sign out of Windows and back in once, so the Openness group membership takes effect.
+
+Step-by-step guide with screenshots: <https://benesl-automation.cz/en/tia-mcp/instalace/>
+
+## Supported clients
+
+Claude Desktop, Claude Code, Cursor, VS Code with GitHub Copilot, Visual Studio 2022 / 2026, Windsurf,
+Google Antigravity, Gemini CLI, OpenAI Codex and LM Studio are registered by the installer. ChatGPT, Claude.ai and
+Microsoft 365 Copilot connect through remote access. Local models run through Ollama, LM Studio or vLLM, so the
+project never has to leave your computer.
+
+## What it covers
+
+| Area | Tools | What it does |
+|---|---|---|
+| Service diagnostics – why the machine stopped | 7 | The PLC program traced back from the symptom, live values (OPC UA, Web API, S7, PLCSIM), device and terminal from the EPLAN PDF, the manual chapter, fault recording and a service report. Writes nothing to the PLC. |
+| Guided workflows | 3 | Project handover, finishing the Unified migration, HMI test, project from a specification, virtual FAT, pre-download check and service. Tools run one after another on their own; writes wait for approval. |
+| PLC – programming | 42 | SCL, LAD, FBD, DBs and UDTs, block interfaces, tags, libraries, compile and download. |
+| Project from a specification | 4 | An Excel specification, a check and a plan for approval: PLC tags, data types, function blocks, DBs and translation. |
+| PLC – reading and analysis | 13 | Reading blocks and DBs, cross references, call hierarchy, comparison. |
+| HMI – WinCC Unified and Comfort | 52 | Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screenshots. |
+| Unified faceplates | 2 | Faceplate templates for a motor, valve, analog value and PID, mapping UDTs and DBs to signals and screen generation. |
+| Hardware and networks | 25 | Devices, modules, addresses, IP, PROFINET, subnets, topology. |
+| Commissioning | 18 | Watch and force tables, user constants, instruction reference. |
+| Simulation and virtual FAT | 9 | PLCSIM Advanced: instance control, tag read/write, trace, test scenarios. |
+| Virtual FAT – scenarios | 2 | Test scenarios from DBs, alarms, an I/O list and a state machine, executed in PLCSIM Advanced with tag recording to CSV. |
+| Documentation, review and reports | 28 | Code review, safety report, change report, I/O checklist, operator manuals, translations. |
+| Project audit | 2 | Review of all PLCs, a check across PLCs and the network, unused blocks, UDTs and tags; one verdict and a report. |
+| Manual update | 1 | Comparing the source data with the previous manual version, mapping changes to chapters and applying edits with a document revision. |
+| Alarms | 4 | PLC alarm export and import, alarm tables, alarms from a list. |
+| Alarm review | 1 | Static review of WinCC Unified alarms and PLC messages per ISA-18.2 and EEMUA 191 with a score and a report. |
+| SIMATIC SD documents | 3 | Export/import of blocks as readable text (.s7dcl) and import preview with diff. |
+| Safety | 2 | F-signature and safety report. |
+| F-program review | 1 | Extended review of an S7-1500F F-program: F-I/O, signatures and baseline, cycles and watchdog, structure. An aid, not a validation. |
+| Migration from other platforms | 6 | Beckhoff, B&R, CODESYS/WAGO and Schneider → Siemens: SCL, LAD, data types, I/O, Unified HMI, axes, report; STL → SCL, GRAPH reading. |
+| Technology objects | 5 | Axes, cams, measuring inputs and PID: creation, parameters, leading axes; users and roles (UMAC). |
+| Software Units | 7 | Units, namespaces, relations, published blocks, moving blocks into units and checks. |
+| SINAMICS drives | 7 | Startdrive: drive creation, parameters, telegrams, drive comparison and Excel export. |
+| OPC UA | 11 | PLC server interfaces: generation from DBs, UANodeSet import and export. |
+| IP plan and PROFINET | 13 | IP addresses and PROFINET names via Excel: export, check, apply, topology comparison. |
+| Multiuser Engineering | 6 | Project servers, local sessions, object marking and check-in. |
+| Engineering tools | 8 | HW catalog, EPLAN ↔ TIA (AML), library upgrade, safety from C&E matrix, unit tests, Test Suite. |
+| Tracing and comparison | 1 | Signal path from the PLC to the HMI screens (tags, blocks, screens, scripts). |
+| Security and users | 15 | UMAC users and roles, project and PLC protection, password policy, certificates. |
+| Safety validation and F-parameters | 5 | Safety Validation Assistant (V21), activation tests, F-parameters of fail-safe modules. |
+| HMI – connections, alarms and logging | 5 | WinCC Unified: HMI connections to PLCs, alarms, classes, logs, logging tags, runtime settings. |
+| Fingerprints and version control | 5 | Content fingerprints of blocks, VCI workspaces, export and synchronisation with files for Git. |
+| Git | 1 | Status, history, branches, merge, tags and push with a preview; never force, reset or rebase. |
+| Block help | 1 | User-defined help for your own blocks (Shift+F1 in TIA) generated from code and an AI description. |
+| TIA → BAVIS (web SCADA) | 1 | Generates a ready BAVIS web SCADA project from TIA data blocks, UDTs and alarms: connections, addressed tags, objects, alarms and screens. |
+| Handover documentation | 1 | Handover PDF: architecture, blocks, I/O, alarms, review, fingerprints and changes since the last issue, protocol. |
+| Diagnostics via CPU web server | 1 | Read-only S7-1500 Web API: operating mode, diagnostic buffer, alarms and values; trusted or pinned certificate. |
+| Live PLC values | 3 | Reading values, trends and writing to a running S7-1500 through the Web API; writing is off by default, with a preview and a token. |
+| Hardware – modules | 4 | Free slots, moving and copying modules, swapping for another type while keeping the configuration, module description. |
+| HMI – Unified lists, scripts and tags | 20 | Text and graphic lists, global script modules, native tag export and import, limits, screen groups, rescaling to another resolution, validation, dynamizations and plant views. |
+| HMI – Unified layers and object order | 1 | Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer (changes from TIA Portal V21.1). |
+| HMI – fixes after Comfort → Unified migration | 3 | Symbol library objects to dynamic SVG widgets, truncated texts and characters in alarm texts. |
+| HMI – Comfort and migration | 6 | Complete export and import of Comfort panels (screens, lists, connections, cycles, VB scripts) for migration and versioning. |
+| HMI – simulation and screenshots | 3 | What the PC offers for runtime and simulation, preparing the HMI for simulation and a screenshot plan built from the navigation. |
+| HMI – automated test in simulation | 2 | A test plan from the WinCC Unified project and its run against the simulation and PLCSIM Advanced: navigation, buttons, I/O fields and alarms, a report with screenshots of failures. |
+| HMI runtime & screenshots | 2 | Starting and stopping the WinCC Unified simulation with confirmation, and screenshots of the screens for the manual straight from the running simulation. |
+| Commissioning – extended | 7 | Transactions with rollback on error, download to a folder or card, .psc files, DB value snapshots, online connection and R/H status. |
+| Drives – commissioning | 9 | Startdrive: motor data and motor codes, function modules, security, the safety acceptance test report, online actions and DCC charts. |
+| Drives – firmware and parameter transfer | 4 | Changing the drive firmware version even where Change device is refused (re-creating the drive with network, telegrams, parameters and axes), rollback, copying and importing parameters. |
+| Motion – servo axis and templates | 3 | A servo axis in one call (drive, PROFINET, telegram, technology object, mechanics, limits) and control blocks for a basic axis, gearing and camming. |
+| Motion | 7 | Cams, interpreter programs and their mappings, connecting technology objects to hardware. |
+| Safety – administration | 1 | The official collective F-signature from TIA V21, the F-program password and the F-I/O status block. |
+| Libraries – maintenance | 5 | Version comparison, a check for outdated instances, harmonization, clean-up, master copies and archiving of the global library. |
+| PLC – checksums and extras | 10 | Checksums, a software comparison of two PLCs, linked tags, the process image, write protection, instance DBs and alarm texts. |
+| Project – identity and settings | 12 | Object IDs, project history and archiving, TIA Portal information, diagnostic settings, the PLC web server and display logo, telecontrol. |
+| Offline help | 1 | Search in the bundled TIA-MCP documentation without internet – for local models and offline operation. |
+| Long-running background jobs | 1 | Importing dozens of sources, compiling large PLCs and HMIs and saving in a separate process that survives a server restart; job status and cancellation. |
+| Core, safeguards and project | 35 | TIA connection, status, snapshots and restore, plans with approval, write mode, search, diagnostics. |
+| Backup vs. project diff | 1 | What changed since the pre-write backup – diff against the current state of the block, UDT, table or HMI. Writes nothing. |
+| Git and CI | 4 | Repository with a remote (GitHub, GitLab, Azure DevOps, Gitea), pipeline template, automatic checks with JUnit output, run history and versioned releases with a tag. |
+| Standard and project portfolio | 3 | Checking the project against the company standard (naming, languages, library with versions) and the company project portfolio with status. |
+| Requirements, system design and project comparison | 4 | Analysis of the customer's requirements (requirements with IDs, missing information), automation system design (I/O budget, stations, CPU, network, bill of materials) and comparison of two projects as a whole. |
+| Playbooks | 1 | Procedures for common tasks – the same as skills in Claude Code and Codex, prompts in Copilot and rules in Cursor. |
+| Engineering helpers | 11 | Address map and free addresses, block copy with text replacement, program checks, commissioning generators and the TIA selection passed by the add-in. |
+| Error reports to the vendor | 3 | Recorded unexpected errors and a report with a preview before sending – anonymised, without the project or PLC data. |
+| Licence and updates | 4 | Licence activation, checking and installing signed updates, rollback. |
+Full list with a description of every tool: [docs/TOOLS.md](docs/TOOLS.md).
+
+## Write safety
+
+- A local client may write after installation. Every write first saves a backup, is recorded in the audit log and
+  can be rolled back. If an existing object cannot be backed up, the write is not performed.
+- The read-only lock is switched on by the user and survives restarts. Only a person at the computer can lift it.
+- Multi-step changes are prepared as a plan and run only after your approval.
+- Remote clients get read-only tools until you allow writes.
+- Download to a real PLC and writing values to a running PLC are off until you enable them, and then each one
+  needs a preview and a confirmation.
+
+More: <https://benesl-automation.cz/en/tia-mcp/data-a-know-how/>
+
+## Price
+
+| | |
+|---|---|
+| Reading and analysis | free, no time limit |
+| Trial | 7 days, 1 workstation, all tools, 50 project writes |
+| PRO | 295 € per computer per year, excl. VAT; 250 € each from 3 computers; 220 € each from 10 computers |
+| ENTERPRISE | more than 20 computers, on request |
+
+The licence is bound to the workstation and verified offline. Updates are digitally signed.
+
+## Support and feedback
+
+- Bugs and feature requests: open an issue in this repository. Do not attach customer projects or passwords.
+- Licences: <licence@benesl-automation.cz>
+- Release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
+
+## Trademarks
+
+Siemens, SIMATIC, TIA Portal, WinCC, STEP 7 and Openness are trademarks of Siemens AG. TIA MCP is an independent
+product of Benešl Automation and is not a Siemens product. It contains no Siemens components. Claude, ChatGPT,
+Gemini, Copilot and Cursor are trademarks of their respective owners.
