@@ -12,6 +12,17 @@ documentation.
 
 Website and documentation: <https://benesl-automation.cz/en/tia-mcp/>
 
+![The AI writes an FB in SCL in TIA Portal, compiles it and draws the call in LAD](docs/images/ai-demo-en.webp)
+
+## User guide (PDF)
+
+Installation, first steps with ten ready-made prompts, what TIA MCP can do and how it keeps your project safe:
+
+- [TIA MCP User Guide 2.22.0 (English, PDF)](docs/TIA-MCP-User-Guide-2.22.0-en.pdf)
+- [TIA MCP – návod 2.22.0 (Czech, PDF)](docs/TIA-MCP-Navod-2.22.0-cs.pdf)
+
+What it can do, with screenshots: [docs/FEATURES.md](docs/FEATURES.md)
+
 > This repository holds the public documentation, the tool reference and the issue tracker.
 > TIA MCP is a commercial product; its source code is not published here.
 
@@ -29,6 +40,9 @@ On a Mac or Linux, use a Windows virtual machine with TIA Portal and TIA MCP.
 1. Download the installer from <https://benesl-automation.cz/licence/> (the SHA-256 checksum is next to the link).
 2. Run it and choose "Install for me only". No administrator rights and no Python are needed.
 3. Pick your AI clients. The installer writes only its own `tia-portal` entry and backs up the original file.
+
+   ![Choosing AI clients in the installer](docs/images/wizard-clients-en.webp)
+
 4. Sign out of Windows and back in once, so the Openness group membership takes effect.
 
 Step-by-step guide with screenshots: <https://benesl-automation.cz/en/tia-mcp/instalace/>
