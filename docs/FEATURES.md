@@ -7,6 +7,21 @@ it is also available in English, German and Polish.
 User guide with installation and first steps: [PDF, English](TIA-MCP-User-Guide-2.22.0-en.pdf) ·
 [PDF, Czech](TIA-MCP-Navod-2.22.0-cs.pdf). Every tool: [TOOLS.md](TOOLS.md).
 
+## The AI next to TIA Portal
+
+TIA Portal and the AI client run side by side. The AI reads the block you are working on, its cross references and the
+lint check, explains what it does and proposes changes. Nothing is written until you agree.
+
+![TIA Portal with FB_Motor open and Claude explaining the block through TIA MCP](images/tia-and-claude.webp)
+
+## TIA-MCP Copilot add-in
+
+Right-click a block in the TIA Portal project tree and choose TIA-MCP Copilot: explain the block, code review, suggest
+comments and documentation, create block help (Shift+F1), open the block in TIA MCP as a diagram, SCL or structure, or
+ask the copilot.
+
+![The TIA-MCP Copilot menu on a block in the project tree (Czech interface)](images/addin-tia-menu.webp)
+
 ## Write PLC code from a description
 
 The AI reads the project conventions, writes FBs, FCs, DBs and UDTs in SCL, generates LAD and FBD networks, compiles the
