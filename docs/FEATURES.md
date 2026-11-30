@@ -1,6 +1,6 @@
 # What TIA MCP can do
 
-TIA MCP 2.22.0 gives an AI assistant 488 tools for a live Siemens TIA Portal project. Below are the tasks people use it
+TIA MCP 2.22.1 gives an AI assistant 492 tools for a live Siemens TIA Portal project. Below are the tasks people use it
 for most, with screenshots from real demo projects. Screenshots of the TIA MCP web interface show the Czech interface;
 it is also available in English, German and Polish.
 

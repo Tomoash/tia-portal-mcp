@@ -5,7 +5,7 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **488 tools** in version 2.22.0, 217 of them can change the project, the rest only read
+- **492 tools** in version 2.22.1, 219 of them can change the project, the rest only read
 - Runs **locally on your Windows computer**, next to TIA Portal
 - **Every write is backed up first**, logged and can be rolled back
 - Reading and analysis are **free**; writing needs a PRO licence (free 7-day trial)
@@ -77,6 +77,7 @@ project never has to leave your computer.
 | Alarms | 4 | PLC alarm export and import, alarm tables, alarms from a list. |
 | Alarm review | 1 | Static review of WinCC Unified alarms and PLC messages per ISA-18.2 and EEMUA 191 with a score and a report. |
 | SIMATIC SD documents | 3 | Export/import of blocks as readable text (.s7dcl) and import preview with diff. |
+| Hardware as SIMATIC SD | 2 | Export and import of the whole project's hardware as readable YAML with a diff preview and a backup (TIA Portal V21.1). |
 | Safety | 2 | F-signature and safety report. |
 | F-program review | 1 | Extended review of an S7-1500F F-program: F-I/O, signatures and baseline, cycles and watchdog, structure. An aid, not a validation. |
 | Migration from other platforms | 6 | Beckhoff, B&R, CODESYS/WAGO and Schneider → Siemens: SCL, LAD, data types, I/O, Unified HMI, axes, report; STL → SCL, GRAPH reading. |
@@ -100,7 +101,7 @@ project never has to leave your computer.
 | Live PLC values | 3 | Reading values, trends and writing to a running S7-1500 through the Web API; writing is off by default, with a preview and a token. |
 | Hardware – modules | 4 | Free slots, moving and copying modules, swapping for another type while keeping the configuration, module description. |
 | HMI – Unified lists, scripts and tags | 20 | Text and graphic lists, global script modules, native tag export and import, limits, screen groups, rescaling to another resolution, validation, dynamizations and plant views. |
-| HMI – Unified layers and object order | 1 | Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer (changes from TIA Portal V21.1). |
+| HMI – Unified layers and screens as YAML | 3 | Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer; export and import of whole screens as YAML (changes from TIA Portal V21.1). |
 | HMI – fixes after Comfort → Unified migration | 3 | Symbol library objects to dynamic SVG widgets, truncated texts and characters in alarm texts. |
 | HMI – Comfort and migration | 6 | Complete export and import of Comfort panels (screens, lists, connections, cycles, VB scripts) for migration and versioning. |
 | HMI – simulation and screenshots | 3 | What the PC offers for runtime and simulation, preparing the HMI for simulation and a screenshot plan built from the navigation. |

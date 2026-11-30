@@ -2,6 +2,26 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.22.1 – 30 November 2026
+
+SIMATIC SD and more precise error reports. 492 tools.
+
+- **Projects in Git in SIMATIC SD format.** The Git export can store blocks and UDTs as SIMATIC SD documents
+  (.s7dcl, TIA Portal V20 and later) instead of or next to XML, so differences between versions read like the text
+  TIA Portal V21.1 shows in its editor.
+- **Hardware as SIMATIC SD** (TIA Portal V21.1): export the hardware of the whole project as YAML and import it back,
+  with a diff preview and a backup of the current hardware before the import.
+- **WinCC Unified screens in YAML** (TIA Portal V21.1): export and import screens for Git and HMI reviews, bulk text
+  edits and moving screens between devices. A screen replaced by the import is backed up first.
+- **Hardware plan from the system design**: an ET 200SP server module in every station, stations connected to the
+  CPU over PROFINET with IP addresses and names from the IP plan, module potential groups also on TIA Portal V21.1.
+- **Error reports with technical context**: device type, article number and firmware, installed TIA Portal products
+  and the licence number. The customer name, licence key and device name are not sent. Licence agreement version 1.3.
+- **Missing safety program permission** is no longer reported as an error; TIA MCP explains how to log in to the
+  F-CPU or as a user allowed to modify the safety program.
+
+Download: <https://benesl-automation.cz/licence/>
+
 ## 2.22.0 – 27 November 2026
 
 From requirements to system design. 488 tools, verified on TIA Portal V21 and V21.1.

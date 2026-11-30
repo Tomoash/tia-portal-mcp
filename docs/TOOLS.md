@@ -1,6 +1,6 @@
 # TIA MCP tool reference
 
-Version 2.22.0: 488 tools, 217 of them can change the project (marked **W**). Every other tool only reads.
+Version 2.22.1: 492 tools, 219 of them can change the project (marked **W**). Every other tool only reads.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.
 
@@ -25,7 +25,7 @@ Project handover, finishing the Unified migration, HMI test, project from a spec
 
 | Tool | | Description |
 |---|---|---|
-| `tia_workflow_continue` |  | Controls a running guide: action = status (state only) | approve (approve a writing step – only after the user agreed) | done (the manual step is finished) | skip (skip the step) | retry (repeat the step after an error) | cancel. |
+| `tia_workflow_continue` |  | Controls a running guide: action = status (state only) \| approve (approve a writing step – only after the user agreed) \| done (the manual step is finished) \| skip (skip the step) \| retry (repeat the step after an error) \| cancel. |
 | `tia_workflow_start` |  | Starts a guide (list and inputs: tia_workflows). |
 | `tia_workflows` |  | Guides – prepared procedures that run TIA-MCP tools in the right order, pass results between them and stop where a human decides: predani (project handover: compile, review, audit, Safety fingerprint, I/O checklist, alarm table, handover… |
 
@@ -41,8 +41,8 @@ SCL, LAD, FBD, DBs and UDTs, block interfaces, tags, libraries, compile and down
 | `tia_compile_device` |  | Compiles a device (PLC/HMI). structured=True: messages as {path:[device, Screens, screen, object], state, description} + a summary by error type (summary); only_errors omits warnings; path_filter restricts to a part of the tree (e.g. |
 | `tia_copy_block_between_projects` | **W** | Copies blocks (and optionally the UDTs they need) from a PLC in one running TIA instance to a PLC in another (export → import Override). |
 | `tia_create_block_from_xml` | **W** | Creates/overwrites a block from an XML string. |
-| `tia_create_db_from_struct` | **W** | Creates a global DB or UDT from JSON: {name, kind: DB|UDT, members: [{name, datatype, start_value?, comment?, members?: [...] (nested STRUCT)}]} (via an SCL external source). |
-| `tia_create_lad_fbd_block` | **W** | Creates (or overwrites) an FB/FC/OB in LAD/FBD (including F_LAD/F_FBD – safety untested) from a JSON specification: {name, type: FB|FC|OB, language: LAD|FBD, number?, comment?, interface: {Input:[{name,datatype,comment?,start_value?}],… |
+| `tia_create_db_from_struct` | **W** | Creates a global DB or UDT from JSON: {name, kind: DB\|UDT, members: [{name, datatype, start_value?, comment?, members?: [...] (nested STRUCT)}]} (via an SCL external source). |
+| `tia_create_lad_fbd_block` | **W** | Creates (or overwrites) an FB/FC/OB in LAD/FBD (including F_LAD/F_FBD – safety untested) from a JSON specification: {name, type: FB\|FC\|OB, language: LAD\|FBD, number?, comment?, interface: {Input:[{name,datatype,comment?,start_value?}],… |
 | `tia_create_plc_tags` | **W** | Creates PLC tags: tags=[{name, datatype, address ('%I0.0', '%MW10'), comment?, update?: true (overwrites existing)}]. |
 | `tia_create_scl_block` | **W** | Creates block(s)/UDT/DB directly from SCL source text (FUNCTION_BLOCK, FUNCTION, DATA_BLOCK, TYPE). |
 | `tia_delete_block` | **W** | Deletes a block (a snapshot is taken before deletion – can be restored with tia_restore_snapshot). |
@@ -53,9 +53,9 @@ SCL, LAD, FBD, DBs and UDTs, block interfaces, tags, libraries, compile and down
 | `tia_get_start_values` |  | StartValues (factory parameters) from a DB – for parameter tables in operating manuals. |
 | `tia_global_library_infos` |  | Known global libraries (without opening them): name, path. |
 | `tia_import_block` | **W** | Imports a block from an XML file (Override). |
-| `tia_import_data_type` | **W** | Imports a UDT from XML. ignore = ['missing_references'] (UDT refers to a missing type – imported inconsistent), 'structural_changes', 'unit_attributes'; cultures = 'activate' | 'skip' (TIA V20+). |
+| `tia_import_data_type` | **W** | Imports a UDT from XML. ignore = ['missing_references'] (UDT refers to a missing type – imported inconsistent), 'structural_changes', 'unit_attributes'; cultures = 'activate' \| 'skip' (TIA V20+). |
 | `tia_import_scl_source` | **W** | Imports an SCL file as an external source + generates blocks. |
-| `tia_import_tag_table` | **W** | Imports a tag table from XML. cultures = 'activate' | 'skip' (comments in languages that are not active in the project). |
+| `tia_import_tag_table` | **W** | Imports a tag table from XML. cultures = 'activate' \| 'skip' (comments in languages that are not active in the project). |
 | `tia_instantiate_library_element` | **W** | Instantiates a MasterCopy from the library into a PLC/HMI. |
 | `tia_io_list_import` | **W** | Create PLC tags from an I/O list (after the preview). |
 | `tia_io_list_preview` |  | Preview of an I/O list import (XLSX/CSV from EPLAN/Excel): header detection, address normalisation (E/A and %I/%Q), data type, DI/DO/AI/AO, names by convention, duplicates and conflicts. |
@@ -116,7 +116,7 @@ Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screen
 | Tool | | Description |
 |---|---|---|
 | `tia_describe_hmi_screen` |  | Textual description of a screen (buttons, texts) – for the 'Operation' chapter of the operating manual. |
-| `tia_export_hmi_screen` |  | Exports an HMI screen to XML. |
+| `tia_export_hmi_screen` |  | Exports an HMI screen to XML (Comfort/Advanced). |
 | `tia_export_hmi_tag_table` |  | Exports an HMI tag table to XML (Comfort/Advanced). |
 | `tia_get_alarms` |  | HMI / ProDiag alarms – a basis for a fault table. |
 | `tia_hmi_comfort_export_all` |  | Complete export of classic WinCC (Comfort/Advanced) to out_dir plus manifest.json for re-import (tia_hmi_comfort_import_all): screens, tag tables and kinds = text_lists, graphic_lists, connections, cycles, templates, popups, slideins,… |
@@ -160,7 +160,7 @@ Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screen
 | `tia_hmi_unified_stretch_header` | **W** | Stretches the header (rectangle with Top<=max_top + the title text field) across the full width and centers the text. |
 | `tia_hmi_unified_tags` |  | WinCC Unified HMI tags (name, type, PLC tag, connection). |
 | `tia_hmi_unified_tags_ex` |  | Unified HMI tags with type, address, connection, TagType (Simple/UDT/Array), optionally UDT members. |
-| `tia_hmi_unified_transform` | **W** | Bulk movement of objects: mode 'shift' (by dx,dy) | 'center_h' | 'center_v' | 'center' (center the content's bounding box on the screen). |
+| `tia_hmi_unified_transform` | **W** | Bulk movement of objects: mode 'shift' (by dx,dy) \| 'center_h' \| 'center_v' \| 'center' (center the content's bounding box on the screen). |
 | `tia_hmi_unified_update_faceplate_versions` | **W** | Switches containers of a given type (or all) to version to_version (default latest); the interface is preserved. |
 | `tia_import_hmi_screen` | **W** | Imports an HMI screen from XML. |
 | `tia_import_hmi_tag_table` | **W** | Imports an HMI tag table from XML. |
@@ -241,9 +241,9 @@ PLCSIM Advanced: instance control, tag read/write, trace, test scenarios.
 | Tool | | Description |
 |---|---|---|
 | `tia_download_to_plcsim` | **W** | Compiles the PLC and downloads it from the open project into the SIMULATOR (S7-PLCSIM / PLCSIM Advanced) via Openness. |
-| `tia_plcsim_control` | **W** | Control a PLCSIM Advanced instance: action = register | power_on | power_off | run | stop | memory_reset | step (N cycles in single-step mode) | free_run | unregister. |
+| `tia_plcsim_control` | **W** | Control a PLCSIM Advanced instance: action = register \| power_on \| power_off \| run \| stop \| memory_reset \| step (N cycles in single-step mode) \| free_run \| unregister. |
 | `tia_plcsim_read` |  | Reads current tag values from the simulated PLC. |
-| `tia_plcsim_scenario_template` |  | XLSX test scenario template (Step | Set | Wait | Cycles | Expect | Within [ms] | Tolerance | Note) with logo and examples; if a PLCSIM Advanced instance is running, adds a sheet with all tags. |
+| `tia_plcsim_scenario_template` |  | XLSX test scenario template (Step \| Set \| Wait \| Cycles \| Expect \| Within [ms] \| Tolerance \| Note) with logo and examples; if a PLCSIM Advanced instance is running, adds a sheet with all tags. |
 | `tia_plcsim_status` |  | S7-PLCSIM Advanced: is the API installed (api_version), is the Runtime Manager running, network mode, which instances exist (state, CPU, IP) and whether the PLCSIM version matches the TIA version (tia_compat). |
 | `tia_plcsim_tags` |  | Tags of the simulated PLC (I/Q/M/DB from the instance tag list) with type and area; contains = name filter. |
 | `tia_plcsim_test` | **W** | Virtual FAT: runs a test scenario (set / wait or cycles / expect with timeout and tolerance) on the simulated PLC and optionally saves an XLSX protocol with the company logo. |
@@ -320,7 +320,7 @@ PLC alarm export and import, alarm tables, alarms from a list.
 | `tia_alarm_table` |  | Fault table XLSX: WinCC Unified alarms + Program_Alarm/ProDiag (source, name, text, class, trigger, info) with empty cause / remedy columns for the operator manual. |
 | `tia_alarms_from_list` | **W** | Bit alarms from a list: PLC DB with a Word array (bit = alarm), HMI tags and WinCC Unified discrete alarms (trigger tag + bit, class, text). |
 | `tia_plc_alarms_export` |  | Export PLC alarms to XLSX: Program_Alarm instance texts, alarm text lists, ProDiag supervisions (S7-1500), alarm classes. |
-| `tia_plc_alarms_import` | **W** | Import PLC alarms from XLSX (texts | textlists | supervisions | classes). |
+| `tia_plc_alarms_import` | **W** | Import PLC alarms from XLSX (texts \| textlists \| supervisions \| classes). |
 
 ## Alarm review (1)
 
@@ -329,6 +329,15 @@ Static review of WinCC Unified alarms and PLC messages per ISA-18.2 and EEMUA 19
 | Tool | | Description |
 |---|---|---|
 | `tia_alarm_review` |  | Review of the alarm database against ISA-18.2 / EEMUA 191 (read only): priority distribution against the recommended one (5 % high / 15 % medium / 80 % low), missing or duplicate texts, alarms without a class, medium/high priority without… |
+
+## Hardware as SIMATIC SD (2)
+
+Export and import of the whole project's hardware as readable YAML with a diff preview and a backup (TIA Portal V21.1).
+
+| Tool | | Description |
+|---|---|---|
+| `tia_export_hw_documents` |  | Hardware of the whole project as SIMATIC SD documents (<project>.yml – devices, modules, addresses, networks, parameters) via HwdProvider, TIA Portal V21.1+. |
+| `tia_import_hw_documents` | **W** | Import hardware from SIMATIC SD documents (<name>.yml + <name>.tia.lock.json from tia_export_hw_documents or hardware_sd/ in a git repo), TIA Portal V21.1+. |
 
 ## SIMATIC SD documents (3)
 
@@ -377,7 +386,7 @@ Axes, cams, measuring inputs and PID: creation, parameters, leading axes; users 
 | Tool | | Description |
 |---|---|---|
 | `tia_axis_configure` | **W** | Axis (technology object) setup with readable keys: max velocity, dynamics, software limits, modulo, gear and units. |
-| `tia_create_technology_object` | **W** | Creates a technology object: to_type 'TO_PositioningAxis' | 'TO_SpeedAxis' | 'TO_SynchronousAxis' | 'TO_ExternalEncoder' | 'TO_Cam' | 'PID_Compact' …; the version must match the CPU firmware. |
+| `tia_create_technology_object` | **W** | Creates a technology object: to_type 'TO_PositioningAxis' \| 'TO_SpeedAxis' \| 'TO_SynchronousAxis' \| 'TO_ExternalEncoder' \| 'TO_Cam' \| 'PID_Compact' …; the version must match the CPU firmware. |
 | `tia_set_to_masters` | **W** | Synchronous axis (TO_SynchronousAxis) or kinematics (TO_Kinematics – conveyor tracking): adds leading axes/encoders – setpoint or actual value coupling. |
 | `tia_set_to_parameters` | **W** | Sets technology object parameters; also returns the previous values – calling again with them undoes the change. |
 | `tia_to_parameters` |  | Parameters of a technology object (axis, PID…) with values; pattern = regex on the parameter name. |
@@ -493,16 +502,16 @@ UMAC users and roles, project and PLC protection, password policy, certificates.
 | `tia_certificates` |  | Certificates in a device's certificate store (Id, CN, validity, private key yes/no) – never the private keys; without device_name for all PLCs of the project. |
 | `tia_plc_access_control` | **W** | PLC access control via users (CPU FW 3.1+): sets the mode and returns the previous one. |
 | `tia_protect_project` | **W** | Enables project protection and user management (UMAC) with an administrator account; password only from a file or environment variable, requires confirm=True. |
-| `tia_security_certificate` | **W** | Certificates in a device's store (device_name = CPU / HMI): action=create (usage OpcUaServer | OpcUaClient | OpcUaClientServer | WebServer | Tls, common_name, validity, subject alternative names, signature), action=import (.cer/.crt/.der,… |
+| `tia_security_certificate` | **W** | Certificates in a device's store (device_name = CPU / HMI): action=create (usage OpcUaServer \| OpcUaClient \| OpcUaClientServer \| WebServer \| Tls, common_name, validity, subject alternative names, signature), action=import (.cer/.crt/.der,… |
 | `tia_security_certificate_export` |  | Exports the public part of a certificate (Id or CN) from a device's store to a file (.cer/.crt/.der) – without the private key. |
-| `tia_security_master_secret` | **W** | Protection of confidential PLC configuration data (Master Secret): action = protect | protect_all (V21 – also all other downloadable configuration data) | unprotect_all (V21) | change_password | unprotect | reset. |
+| `tia_security_master_secret` | **W** | Protection of confidential PLC configuration data (Master Secret): action = protect \| protect_all (V21 – also all other downloadable configuration data) \| unprotect_all (V21) \| change_password \| unprotect \| reset. |
 | `tia_security_overview` |  | Project and PLC security in one place: users, roles, password policy and, per PLC, access level, access control, confidential data protection, certificates, Syslog and web server users. |
 | `tia_security_syslog` | **W** | Syslog. With device_name the CPU settings (S7-1500 FW 3.1+): EnableSystemLogging, TransportProtocol (UDP / TLS), target servers address + port (add / delete). |
 | `tia_security_webserver_users` | **W** | Web server users of a CPU (without UMAC): list without parameters; create with permissions (ReadTag, ModifyTag, DoDiagnosis, …) and a password via password_file / password_env; permissions without create change the permissions; delete… |
 | `tia_umac_device_rights` |  | Device function rights (PLC/HMI) that can be assigned to a custom role. |
 | `tia_umac_password_policy` | **W** | Project password policy: read or set (length, digits, special characters, ageing, reuse). |
 | `tia_umac_role` | **W** | Custom UMAC role: create, comment, engineering rights, device rights, delete. |
-| `tia_umac_umc` | **W** | UMC (central user management) in a protected project: action = list | create_user (offline UMC user without a UMC server) | create_group (offline group) | update (roles, activation) | delete | check / sync (consistency / synchronisation… |
+| `tia_umac_umc` | **W** | UMC (central user management) in a protected project: action = list \| create_user (offline UMC user without a UMC server) \| create_group (offline group) \| update (roles, activation) \| delete \| check / sync (consistency / synchronisation… |
 | `tia_umac_user` | **W** | Project user (UMAC): create (password only from a file or environment variable), roles, comment, alias, activation, password change, delete. |
 | `tia_umac_users` |  | Project users, roles and rights (UMAC, TIA V17+) – read only. |
 
@@ -615,27 +624,29 @@ Text and graphic lists, global script modules, native tag export and import, lim
 | `tia_hmi_unified_import_lists` | **W** | Imports text / graphic lists from YAML (files from tia_hmi_unified_lists out_dir or edited by hand); a list with the same name is overwritten. |
 | `tia_hmi_unified_import_script_modules` | **W** | Imports global script modules from a folder (export of tia_hmi_unified_script_modules) or one module from text (module + code). |
 | `tia_hmi_unified_import_tags` | **W** | Imports HMI tags from YAML (format of tia_hmi_unified_export_tags) – each file into `table`, otherwise into the table named like the file; existing tags are overwritten, new ones created. |
-| `tia_hmi_unified_lists` |  | WinCC Unified text, graphic (V21) and system text lists: kind = text | graphic | system | all. |
+| `tia_hmi_unified_lists` |  | WinCC Unified text, graphic (V21) and system text lists: kind = text \| graphic \| system \| all. |
 | `tia_hmi_unified_plant_views` |  | Plant views (WinCC Unified V21, Cpm.PlantViewsProvider): views, assigned HMI and the node tree with plant objects. |
 | `tia_hmi_unified_replace_in_script_modules` | **W** | Find and replace in the code of global script modules (export → replace → import of the changed modules only, backup of the original export, check of remaining matches). |
 | `tia_hmi_unified_resize_screens` | **W** | Rescales Unified screens to the panel resolution (HmiScreen.ResizeScreen): resolution ('1280x800') first changes the device resolution (runtime settings), then screens and items are scaled by the ratio of old and new resolution (without a… |
 | `tia_hmi_unified_screen_groups` |  | WinCC Unified screen groups (tree) with their screens and the root screens. |
 | `tia_hmi_unified_script_modules` |  | Global script modules of WinCC Unified (HmiSoftware.Scripts): names and functions; include_code=True returns the JavaScript; out_dir stores the native export (<module>.hmi.yml + .js, git-friendly). |
 | `tia_hmi_unified_set_list` | **W** | Creates or overwrites a WinCC Unified text (kind=text) or graphic (kind=graphic, V21) list – Openness has no Create, so YAML is generated and imported – or deletes it (delete=True). |
-| `tia_hmi_unified_set_plant_view` | **W** | Plant views (V21): create_view | rename_view | delete_view | assign_hmi | create_node (path 'Area/Unit', creates intermediate nodes) | rename_node | delete_node. |
-| `tia_hmi_unified_set_screen_groups` | **W** | Unified screen groups: create_group (path 'A/B') | rename_group | delete_group (only empty) | create_screen (new screen in a group). |
-| `tia_hmi_unified_set_tag_tables` | **W** | Groups and tables of Unified HMI tags: create_group (path 'A/B') | rename_group | delete_group | create_table (optionally in a group) | rename_table | delete_table (only empty). |
+| `tia_hmi_unified_set_plant_view` | **W** | Plant views (V21): create_view \| rename_view \| delete_view \| assign_hmi \| create_node (path 'Area/Unit', creates intermediate nodes) \| rename_node \| delete_node. |
+| `tia_hmi_unified_set_screen_groups` | **W** | Unified screen groups: create_group (path 'A/B') \| rename_group \| delete_group (only empty) \| create_screen (new screen in a group). |
+| `tia_hmi_unified_set_tag_tables` | **W** | Groups and tables of Unified HMI tags: create_group (path 'A/B') \| rename_group \| delete_group \| create_table (optionally in a group) \| rename_table \| delete_table (only empty). |
 | `tia_hmi_unified_set_thresholds` | **W** | Edits the thresholds of a numeric Unified HMI tag: the two fixed thresholds (Upper / Lower Threshold) are selected by index, name or mode and get a value (value type Constant / Tag is set automatically). |
 | `tia_hmi_unified_tag_details` |  | Details of a Unified HMI tag: all properties incl. |
 | `tia_hmi_unified_tag_tables` |  | WinCC Unified tag tables including tables in tag table groups, with tag counts and the group tree; optionally the system tags. |
 | `tia_hmi_unified_validate` |  | Validation of WinCC Unified without compiling: Validate() of screens, items, tags, connections, alarms and runtime settings plus SyntaxCheck() of scripts (dynamizations and events). |
 
-## HMI – Unified layers and object order (1)
+## HMI – Unified layers and screens as YAML (3)
 
-Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer (changes from TIA Portal V21.1).
+Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer; export and import of whole screens as YAML (changes from TIA Portal V21.1).
 
 | Tool | | Description |
 |---|---|---|
+| `tia_hmi_unified_export_screens` |  | Export WinCC Unified screens as YAML (*.screen.hmi.yml – the native TIA Portal V21.1 format: objects, properties, dynamizations, events, scripts, layers). |
+| `tia_hmi_unified_import_screens` | **W** | Import WinCC Unified screens from YAML (*.screen.hmi.yml from tia_hmi_unified_export_screens, edited or from another device), recursively from src_dir. |
 | `tia_hmi_unified_layers` | **W** | Layers and object order (z-order) of a WinCC Unified screen. |
 
 ## HMI – fixes after Comfort → Unified migration (3)
@@ -654,12 +665,12 @@ Complete export and import of Comfort panels (screens, lists, connections, cycle
 
 | Tool | | Description |
 |---|---|---|
-| `tia_hmi_comfort_export` |  | Exports one classic WinCC object as SimaticML: kind = screens | templates | popups | slideins (name = Top/Bottom/Left/Right) | tag_tables | text_lists | graphic_lists | connections | cycles | vbscripts | global_elements | overview |… |
+| `tia_hmi_comfort_export` |  | Exports one classic WinCC object as SimaticML: kind = screens \| templates \| popups \| slideins (name = Top/Bottom/Left/Right) \| tag_tables \| text_lists \| graphic_lists \| connections \| cycles \| vbscripts \| global_elements \| overview \|… |
 | `tia_hmi_comfort_import` | **W** | Imports one SimaticML object into classic WinCC (override): the kind is detected from the XML; an existing object is replaced in its folder, a new one goes to folder ('A/B', created). |
 | `tia_hmi_comfort_import_all` | **W** | Re-imports an export from tia_hmi_comfort_export_all (manifest.json, otherwise by subfolders) in the right order: graphics → lists → cycles → tags → VB scripts → templates → global elements → screens → pop-ups → slide-ins → overview. |
 | `tia_hmi_comfort_objects` |  | Inventory of classic WinCC (Comfort/Advanced): screens, templates, pop-ups, slide-ins, tag tables, text and graphic lists, connections, cycles, VB scripts, global elements, screen overview, project graphics – names and folders. |
-| `tia_hmi_comfort_text_list` | **W** | Text list of classic WinCC (Comfort) – creates or replaces it via SimaticML: entries = {"0": "Stop", "1": "Run", "2-5": "Range"} or a list with value / from-to / default and texts per language; list_range = Decimal | Bit | Binary; culture… |
-| `tia_hmi_comfort_vbscript` | **W** | VB script of classic WinCC (Comfort/Advanced) – creates or replaces it via SimaticML: code, script_type = Sub | Function, precode, user folder. |
+| `tia_hmi_comfort_text_list` | **W** | Text list of classic WinCC (Comfort) – creates or replaces it via SimaticML: entries = {"0": "Stop", "1": "Run", "2-5": "Range"} or a list with value / from-to / default and texts per language; list_range = Decimal \| Bit \| Binary; culture… |
+| `tia_hmi_comfort_vbscript` | **W** | VB script of classic WinCC (Comfort/Advanced) – creates or replaces it via SimaticML: code, script_type = Sub \| Function, precode, user folder. |
 
 ## HMI – simulation and screenshots (3)
 
@@ -686,7 +697,7 @@ Starting and stopping the WinCC Unified simulation with confirmation, and screen
 
 | Tool | | Description |
 |---|---|---|
-| `tia_hmi_runtime_control` | **W** | Starts / stops / reports the state of a WinCC Unified PC runtime SIMULATION via the SIMATIC Runtime Manager CLI (no window): action = state (read-only) | start | stop. |
+| `tia_hmi_runtime_control` | **W** | Starts / stops / reports the state of a WinCC Unified PC runtime SIMULATION via the SIMATIC Runtime Manager CLI (no window): action = state (read-only) \| start \| stop. |
 | `tia_manual_screenshots` |  | HMI screen screenshots for the operating manual (data.json from tia_manual_collect) – also afterwards, when the simulation is started only after data collection. |
 
 ## Commissioning – extended (7)
@@ -695,7 +706,7 @@ Transactions with rollback on error, download to a folder or card, .psc files, D
 
 | Tool | | Description |
 |---|---|---|
-| `tia_db_load_values` | **W** | Writes ACTUAL values of data blocks into the running PLC (TIA V21 ValueService): source = snapshot (snapshot from the project) | start_values. |
+| `tia_db_load_values` | **W** | Writes ACTUAL values of data blocks into the running PLC (TIA V21 ValueService): source = snapshot (snapshot from the project) \| start_values. |
 | `tia_db_snapshot` | **W** | Snapshot of the ACTUAL values of data blocks (TIA V21 ValueService): create=True connects to the PLC, stores the actual values as a snapshot in the project and returns them (the members' 'Snapshot' attribute; out_dir also saves a JSON). |
 | `tia_download_to_folder` |  | Downloads the PLC (HW + SW) into a FOLDER instead of a device – image for a SIMATIC Memory Card (S7_JOB.S7S, SIMATIC.S7S). |
 | `tia_export_psc` |  | Exports the PC station configuration to a .psc file for the SIMATIC card reader (PC systems: Software Controller, Open Controller, IPC with applications). |
@@ -799,7 +810,7 @@ Object IDs, project history and archiving, TIA Portal information, diagnostic se
 |---|---|---|
 | `tia_custom_identity` | **W** | Custom key–value pair stored in the project on a device or module (CustomIdentityProvider) – e.g. |
 | `tia_diag_settings_export` |  | Exports the project's diagnostics settings to .dat: 'prodiag' (ProDiag supervision settings) and 'sysdiag' (system diagnostics – classes and texts of messages). |
-| `tia_diag_settings_import` | **W** | Imports diagnostics settings into the project: kind = 'prodiag' | 'sysdiag', path = .dat from tia_diag_settings_export. |
+| `tia_diag_settings_import` | **W** | Imports diagnostics settings into the project: kind = 'prodiag' \| 'sysdiag', path = .dat from tia_diag_settings_export. |
 | `tia_module_info` |  | HW catalog (ModuleInformationProvider): all versions of an article number ('OrderNumber:6ES7 521-1BH00-0AB0'), and with a version ('…/V2.2') also the racks / devices the module fits into (e.g. |
 | `tia_object_id` |  | Stable ID of a project object (ObjectIdentifierProvider) – survives renaming and moving; useful for links from external tools (EPLAN, tickets, Git). |
 | `tia_plc_display_logo` | **W** | Custom logo on the display of an S7-1500 CPU (FrontPanelDisplay): without parameters only reads the settings. |
@@ -851,12 +862,12 @@ TIA connection, status, snapshots and restore, plans with approval, write mode, 
 | `tia_job_cancel` |  | Requests cancellation of a running job (it will finish the current step). |
 | `tia_job_status` |  | Status of a background job (without job_id, a list of all). |
 | `tia_list_snapshots` |  | List of automatic snapshots (backups taken before a write), newest first. |
-| `tia_list_toolsets` |  | Active tool profile and hidden tools. Profiles (full|plc|hmi|hmi_config|docs|readonly|sim|commissioning|security|migration|drives|local|local_write|copilot) are set in .env (TIA_MCP_PROFILE / TIA_MCP_TOOLSETS, "+tia_xxx" adds and… |
+| `tia_list_toolsets` |  | Active tool profile and hidden tools. Profiles (full\|plc\|hmi\|hmi_config\|docs\|readonly\|sim\|commissioning\|security\|migration\|drives\|local\|local_write\|copilot) are set in .env (TIA_MCP_PROFILE / TIA_MCP_TOOLSETS, "+tia_xxx" adds and… |
 | `tia_plan_approve` |  | Approves the plan. Call ONLY after the user has explicitly approved the plan in the chat. |
 | `tia_plan_create` |  | Creates a plan for a multi-step change. steps = [{"tool": "<MCP tool name>", "args": {...}, "note": "..."}]. |
 | `tia_plan_discard` |  | Discards the plan. |
 | `tia_plan_execute` |  | Executes an approved plan step by step (every write step goes through a snapshot and an audit). |
-| `tia_plan_list` |  | List of plans (optional filter: draft|approved|running|done|failed|discarded). |
+| `tia_plan_list` |  | List of plans (optional filter: draft\|approved\|running\|done\|failed\|discarded). |
 | `tia_plan_request_approval` |  | Asks the USER to approve a plan directly in the MCP client (Claude Code, Claude Desktop, VS Code … show a prompt with the plan steps). |
 | `tia_plan_show` |  | Readable overview of the plan – show it to the user for approval. |
 | `tia_project_overview` |  | Compact summary of the open project: PLCs (block counts by type/language, F-CPU, inconsistent blocks, folders, tag tables, UDTs), HMIs (Unified/Comfort, screens), other device types. |
@@ -885,7 +896,7 @@ Repository with a remote (GitHub, GitLab, Azure DevOps, Gitea), pipeline templat
 | `tia_ci_run` |  | Automatic checks of the open project – the same as the pipeline on the runner: compile, review (PLC code review), unused (info only), safety_review (F-program), hmi_validate (WinCC Unified), unit_tests (PLCSIM Advanced, blocks in… |
 | `tia_ci_runs` |  | Records of check runs (tia_ci_run / pipeline): without run_id a list (newest first: ok, pass/fail/error/skip counts, commit, duration); with run_id the detail – Markdown summary and failed cases. |
 | `tia_git_setup` | **W** | Prepares a git repository for a TIA project and connects it to GitHub / GitLab / Azure DevOps / Gitea / Bitbucket: git init (branch main), .gitignore (no binary .ap* project), .gitattributes (export texts + .zap* archives via Git LFS),… |
-| `tia_release` | **W** | Releases a project version from the git repo with the export: part = major | minor | patch | X.Y.Z (semver in tia-project.json). |
+| `tia_release` | **W** | Releases a project version from the git repo with the export: part = major \| minor \| patch \| X.Y.Z (semver in tia-project.json). |
 
 ## Standard and project portfolio (3)
 
@@ -895,7 +906,7 @@ Checking the project against the company standard (naming, languages, library wi
 |---|---|---|
 | `tia_projects` |  | Company project portfolio – without TIA Portal, from files only. |
 | `tia_standard_check` |  | Checks the open project against the company standard (tia-standard.json; without standard_path it is looked up in repo_dir, then in TIA_MCP_STANDARD, otherwise the default template). |
-| `tia_standard_template` |  | Template of the company standard (tia-standard.json) to edit: block name patterns per type, allowed languages, consistency, know-how protection (allow | forbid | require), block number ranges, UDT pattern, tag prefixes by convention… |
+| `tia_standard_template` |  | Template of the company standard (tia-standard.json) to edit: block name patterns per type, allowed languages, consistency, know-how protection (allow \| forbid \| require), block number ranges, UDT pattern, tag prefixes by convention… |
 
 ## Requirements, system design and project comparison (4)
 
