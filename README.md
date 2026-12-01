@@ -5,7 +5,7 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **492 tools** in version 2.22.1, 219 of them can change the project, the rest only read
+- **492 tools** in version 2.22.2, 219 of them can change the project, the rest only read
 - Runs **locally on your Windows computer**, next to TIA Portal
 - **Every write is backed up first**, logged and can be rolled back
 - Reading and analysis are **free**; writing needs a PRO licence (free 7-day trial)

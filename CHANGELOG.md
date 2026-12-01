@@ -2,6 +2,16 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.22.2 – 1 December 2026
+
+Bugfix release. 492 tools.
+
+- **Clear message when TIA Portal crashes during a write.** If TIA Portal crashes while TIA MCP writes, for example
+  while setting properties of many WinCC Unified objects at once, the tool now reports the crash with the object type
+  and properties involved and what was written before it, instead of an unclear "disposed object" error.
+- A crash during a write is no longer blamed on reading the backup that precedes the write, so those parts of objects
+  are no longer skipped on later reads.
+
 ## 2.22.1 – 30 November 2026
 
 SIMATIC SD and more precise error reports. 492 tools.
