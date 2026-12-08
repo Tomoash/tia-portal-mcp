@@ -2,6 +2,50 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.23.0 – 9 December 2026
+
+TIA Portal V21.1 and a firmware vulnerability check. 524 tools.
+
+- **A V21 project stays in V21.** On TIA Portal V21.1, TIA MCP saves a project so that it can still be opened in V21
+  and upgrades it to the new version only when explicitly told to. When opening a project it reads which TIA Portal
+  version the project is for and rejects a project for a newer version with a clear message.
+- **Download in RUN or in STOP?** From the git diff, TIA MCP estimates whether changes can be downloaded to the CPU in
+  RUN, with reinitialisation, or only in STOP, based on the CPU family and firmware and on changes to the F-program and
+  hardware. The web interface has new tabs for this and for comparing the hardware of two versions from SIMATIC SD.
+- **Change impact before you make the change:** before changing a block, DB, UDT or tag, TIA MCP lists the blocks
+  that use it, the call chain up to the OB, the data blocks reinitialised on download, whether the F-program and its
+  acceptance test are affected and which HMI screens need recompiling, with a risk rating.
+- **Multicore S7-1500:** a concurrency check based on the assignment of OBs to cores (data shared between cores
+  without a MUTEX, opposite lock order, unbalanced locks) and an SCL template for a MUTEX.
+- **More of TIA Portal V21.1:** WinCC Unified recipes with Excel export and import, Unified objects from library
+  master copies, Unified screens and tags in Git, the OPC UA client in the S7-1500, F-I/O wiring tests in the Safety
+  Validation Assistant, the PLC firewall and secret store, a CRA / IEC 62443-3-3 checklist, library text
+  translations, tag table validation without compiling and Startdrive V21.1 functions.
+- **Firmware vulnerability check (PRO licence):** article numbers and firmware of all devices in the project checked
+  against Siemens ProductCERT security advisories and the CISA KEV catalogue, with the recommended firmware,
+  mitigations, an update plan and an SBOM in CycloneDX format. The database is downloaded directly from Siemens and
+  CISA and can be moved to a PC without internet access.
+- **Tools that AI clients understand:** every tool carries the standard MCP annotations (read-only, changes the
+  project, may overwrite, talks to a device on the network), so clients such as VS Code with GitHub Copilot or ChatGPT
+  run reads without needless confirmations and ask before changes. Tool descriptions are also available in English
+  or German (`TIA_MCP_TOOL_LANG`); the English installer sets English.
+- **TIA Portal V15, V15.1 and V16 in preview:** connect, read and export projects and generate blocks; functions the
+  older Openness lacks are refused with a clear message. Verified live on V16, not yet on V15 and V15.1.
+- **Licences and recovery:** the diagnostics check the licences in the Automation License Manager against the
+  installed TIA Portal versions (V21.1 needs a STEP 7 Professional V21.1 licence). After a TIA Portal crash, TIA MCP
+  restarts it and reopens the last project; interrupted writes are not repeated.
+- **Nightly check and block patterns:** a project check scheduled in Windows Task Scheduler on a copy of the project,
+  and SCL block patterns (motor, valve, analog input, scaling, debounce, delayed fault, operating hours, step
+  sequence, blinker).
+- **Excel, PLCSIM and Unified animations:** PLC tag tables and Unified alarms via Excel with a preview of changes,
+  named PLCSIM Advanced memory snapshots, a virtual FAT that always starts from the same state, and ready-made Unified
+  animations.
+
+Some V21.1 features need a STEP 7 Professional V21.1 licence. Some V21.1 features, such as responsive Unified screens,
+are not yet available through the Openness interface.
+
+Download: <https://benesl-automation.cz/licence/>
+
 ## 2.22.2 – 1 December 2026
 
 Bugfix release. 492 tools.
