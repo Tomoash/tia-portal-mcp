@@ -2,6 +2,32 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.24.0 – 9 December 2026
+
+Several TIA Portal instances and versions at once, faster reads and leaner tool definitions. 524 tools.
+
+- **Several TIA Portal instances at once:** TIA MCP keeps a connection to every TIA Portal instance you connect to.
+  One is active, and any tool can be run on another open instance by process ID or project name without switching, for
+  example to compare two open projects. Calls to TIA Portal are still processed one after another, so a long job on
+  one instance delays work on another.
+- **Different TIA Portal versions without a restart:** for an instance of another version, for example V21.1 next to
+  V21, TIA MCP starts its own helper process and passes the tools on to it. The server and the AI client keep running.
+- **Leaner tool definitions:** the definitions an AI client sends to the model in every conversation shrank from about
+  138 thousand to 84 thousand tokens in the full profile, and from 24–27 thousand to 15–17 thousand in the profiles of
+  up to 128 tools. A new `core` profile with the 41 most used tools takes about 5 thousand; the other tools stay
+  available through tool search. The installer picks a profile to suit each AI client.
+- **English tool descriptions by default:** descriptions for the AI client are now English by default, because Czech
+  costs about twice the tokens for the same content. The model still answers in your language; `TIA_MCP_TOOL_LANG=cs`
+  or `de` switches the descriptions.
+- **Compact results:** results are sent as JSON without indentation, large data blocks are read without expanding
+  every instance of a data type (a DB with 84 instances takes 9.5 thousand tokens instead of 57 thousand, the full
+  listing is available on request), and an oversized result is saved to a file with a preview.
+- **Faster reads:** the project structure and block exports are remembered until the project changes, the server
+  status returns immediately, after a write only the written blocks are compiled, and the job status waits for the job
+  to finish instead of being polled.
+- **A TIA Portal crash is not hidden:** when TIA Portal crashes in the middle of a tool or a background job, TIA MCP
+  returns a clear error with what was completed, even when the tool itself caught the error. Log files are rotated.
+
 ## 2.23.0 – 9 December 2026
 
 TIA Portal V21.1 and a firmware vulnerability check. 524 tools.
