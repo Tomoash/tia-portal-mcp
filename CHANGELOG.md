@@ -2,6 +2,17 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.24.1 – 13 December 2026
+
+Bugfix release. 524 tools.
+
+- **Import with texts in a language the project does not have:** importing a PLC data type, a block, a PLC tag table
+  or an HMI screen or tag table from XML no longer fails when the XML has comments or titles in a language that the
+  target project does not use. A language that TIA Portal supports is switched on in the project. Texts in a language
+  that TIA Portal does not know are left out of a copy of the file, and the original file is not changed. The result
+  lists what changed. With `cultures='skip'`, no language is switched on and such texts are only left out. Both
+  options also work before TIA Portal V20.
+
 ## 2.24.0 – 9 December 2026
 
 Several TIA Portal instances and versions at once, faster reads and leaner tool definitions. 524 tools.
