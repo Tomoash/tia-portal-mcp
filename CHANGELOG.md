@@ -2,6 +2,54 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.25.0 – 15 December 2026
+
+New TIA Portal instances from the AI, safer block edits, PLC refactoring, tests without PLCSIM and the live WinCC
+Unified runtime. 563 tools.
+
+- **New TIA Portal instance with or without a window:** `tia_start_instance` starts TIA Portal in the version the
+  project needs and makes it the active instance. `open_project` can open a project in a new instance, convert a
+  project from an older version into a copy, and unpack a `.zap` archive. `save_project_as` saves a copy and continues
+  in it. A long job on one instance no longer blocks tools on another instance or another TIA Portal version.
+- **Safer block edits:** `tia_edit_block` changes only part of a block (a piece of SCL or a single LAD/FBD network)
+  instead of rewriting the whole block. A write that adds new compile errors to a block that compiled before is rolled
+  back from the backup. A block changed by a person in TIA Portal after the AI read it is not overwritten. Plans that
+  touch safety, hardware, networks or a real PLC can require approval by two different people.
+- **PLC refactoring:** `tia_block_calls` updates every call of an FB or FC after its interface changes (SCL and
+  LAD/FBD, in one TIA Portal transaction), `tia_replace_operands` rewires an operand across the whole program, and
+  `tia_set_member_attributes` sets HMI access, setpoint and retain flags for many DB and UDT members at once.
+- **Everyday programming:** `tia_show` opens an object in the TIA Portal editor, `tia_compile_fix` groups compile
+  errors with their likely cause and fix, `tia_auto_declare` adds missing declarations, `tia_rename_bulk` renames or
+  renumbers many objects in one transaction, `tia_project_notes` keeps conventions and decisions for the AI, and
+  `tia_extract_constants` turns repeated literals into constants. `tia_scl_format` formats SCL to a house style, and
+  code reviews report complexity metrics and accept justified exceptions marked in the code.
+- **Tests:** `tia_scl_test` runs unit tests of SCL blocks on the PC without PLCSIM, in milliseconds. `tia_io_test`
+  runs the I/O check at commissioning against the real PLC or PLCSIM Advanced and writes an XLSX report. Unit tests
+  gain edge-case tests for FBs, SCL branch coverage, faster PLC time and power-cycle tests in PLCSIM Advanced.
+- **Live WinCC Unified runtime:** the `tia_hmi_rt_*` tools read and write tags, list and acknowledge alarms, read
+  logged values and alarms, and test HMI alarms together with PLCSIM, through the runtime's GraphQL interface or Open
+  Pipe. A script debugger attaches to the runtime, also on another PC or panel.
+- **WinCC Unified engineering:** on V21.1 a whole screen is drawn with a single YAML import, a navigation generator
+  builds menus from the screen tree, and new tools cover HMI UDTs, recipes, plant objects and the task scheduler.
+  `tia_hmi_unified_lint` checks HMI tags against the PLC, `tia_hmi_unified_script_review` reviews and tests JavaScript,
+  and `tia_hmi_unified_generate_widget` creates custom web controls and SVG objects.
+- **Conversion and migration:** `tia_convert_block` converts LAD/FBD blocks to SCL (and SCL to LAD/FBD where
+  possible), `tia_hmi_convert_vbscript` converts WinCC Comfort/Advanced VB scripts to Unified JavaScript, and the
+  migration tools now convert Rockwell Studio 5000 (L5X) exports and STEP 7 V5.x (Classic) STL sources with
+  their symbol tables.
+- **VS Code and documentation:** `tia_workspace` keeps a PLC program as files for VS Code and git and pushes changes
+  back with a compile; a VS Code extension is included as a preview. `tia_docs_search` searches the TIA Portal help
+  installed on the PC and company standards, and `tia_explain_status` explains STATUS and ErrorID codes of
+  communication, Modbus and motion instructions.
+- **Data protection for cloud models:** IP and MAC addresses, user names, comments, passwords and your own terms
+  (such as the customer's name) can be masked before results leave the PC. The mapping stays on the PC and every
+  sent result is logged. It is switched on in the web interface, and the AI cannot switch it off.
+- **TIA Portal Add-In 2.11:** hand a selected object over to the AI together with a task, also from Devices &
+  networks and from libraries, and commit only selected objects to git.
+- **Fixes from field logs:** Openness process crashes at the TIA Portal limit of 500,000 objects, faster import of
+  Unified alarms, screenshots through Microsoft Edge when Playwright has no browser, and clearer reasons when TIA
+  Portal rejects an imported network.
+
 ## 2.24.1 – 13 December 2026
 
 Bugfix release. 524 tools.
