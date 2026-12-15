@@ -46,6 +46,8 @@ Unified runtime. 563 tools.
   sent result is logged. It is switched on in the web interface, and the AI cannot switch it off.
 - **TIA Portal Add-In 2.11:** hand a selected object over to the AI together with a task, also from Devices &
   networks and from libraries, and commit only selected objects to git.
+- **Skills for Claude Code and Codex:** 22 ready-made procedures in `skills/` (review, unit tests, migration,
+  documentation, service diagnostics and more). This repository can be added as a Claude Code plugin marketplace.
 - **Fixes from field logs:** Openness process crashes at the TIA Portal limit of 500,000 objects, faster import of
   Unified alarms, screenshots through Microsoft Edge when Playwright has no browser, and clearer reasons when TIA
   Portal rejects an imported network.
