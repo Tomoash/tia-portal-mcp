@@ -1,0 +1,25 @@
+---
+name: tia-fat-commissioning
+description: "Use to prepare and run FAT/SAT, a virtual FAT in PLCSIM Advanced, the I/O checklist, download to the PLC and online checks during commissioning."
+---
+<!-- tia-mcp-playbook: generated from playbooks/ in TIA-MCP, manual edits are overwritten on update -->
+
+# FAT and commissioning
+
+Documents: `tia_export_io_checklist` (XLSX with OK/NOK), for an F-CPU `tia_safety_report`, handover document
+`tia_handover_doc`, alarms `tia_alarm_table`.
+
+Virtual FAT: `tia_vfat_plan` (scenario from the project) → show it → `tia_download_to_plcsim` → `tia_vfat_run`
+(protocol). Single tests `tia_plcsim_test`, reading and writing signals `tia_plcsim_read` / `tia_plcsim_write`.
+If the program must be checked against machine behaviour (level, temperature, parts on a conveyor), add the
+`process` parameter to `tia_vfat_plan` – a tank, heating or conveyor model linked to the motors, valves and
+measurements of the plan – and write cases from the program (`@Tank.set_level`, check `@Tank.max_level_pct<=95`).
+Have the user confirm the model parameters (flows, volume); do not invent them.
+
+Online at the machine (always only with the user's consent, the machine may be moving):
+* `tia_accessible_devices`, `tia_online_status`, offline/online comparison `tia_compare_online`.
+* `tia_download_to_plc` – before downloading show what will be loaded and warn about the CPU STOP.
+* Monitoring and forcing: `tia_write_watch_table`, `tia_write_force_table`, `tia_plc_live_read`.
+
+Never write to a running machine (`tia_plc_live_write`, force) without explicit consent and a description of the
+impact.

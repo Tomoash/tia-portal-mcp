@@ -1,0 +1,23 @@
+{
+  "name": "tia-mcp",
+  "displayName": "TIA MCP skills",
+  "version": "2.25.0",
+  "description": "Ready-made procedures (skills) for Siemens TIA Portal with the TIA MCP server: getting started, safe PLC changes, review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, service diagnostics, documentation and more. Requires TIA MCP on a Windows PC with TIA Portal.",
+  "author": {
+    "name": "Benešl Automation",
+    "url": "https://benesl-automation.cz"
+  },
+  "homepage": "https://benesl-automation.cz/en/tia-mcp/",
+  "repository": "https://github.com/Tomoash/tia-portal-mcp",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "siemens",
+    "tia-portal",
+    "plc",
+    "simatic",
+    "wincc",
+    "openness",
+    "mcp",
+    "automation"
+  ]
+}

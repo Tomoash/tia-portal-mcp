@@ -56,6 +56,20 @@ Google Antigravity, Gemini CLI, OpenAI Codex and LM Studio are registered by the
 Microsoft 365 Copilot connect through remote access. Local models run through Ollama, LM Studio or vLLM, so the
 project never has to leave your computer.
 
+## Skills for Claude Code and Codex
+
+The [`skills/`](skills/) folder holds 22 ready-made procedures for AI agents: getting started, safe PLC changes,
+review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, documentation, service
+diagnostics and more. Each one tells the agent which TIA MCP tools to use, in which order, and when to stop and ask
+you. They contain no code and work only together with an installed TIA MCP.
+
+- Claude Code: `/plugin install tia-mcp --marketplace Tomoash/tia-portal-mcp`
+- Agents that support Agent Skills: `npx skills add Tomoash/tia-portal-mcp`
+- OpenAI Codex by hand: copy the `skills/tia-*` folders to `~/.agents/skills/`
+
+The TIA MCP installer adds the same skills to Claude Code and Codex on your computer, in English or Czech.
+More in [skills/README.md](skills/README.md).
+
 ## What it covers
 
 | Area | Tools | What it does |
