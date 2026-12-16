@@ -1,6 +1,6 @@
 # TIA MCP tool reference
 
-Version 2.25.0: 563 tools, 260 of them can change the project (marked **W**). Every other tool only reads.
+Version 2.25.1: 563 tools, 260 of them can change the project (marked **W**). Every other tool only reads.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.
 

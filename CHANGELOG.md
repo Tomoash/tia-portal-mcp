@@ -2,6 +2,22 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.25.1 – 16 December 2026
+
+Bugfix release. 563 tools.
+
+- **WinCC Unified screens swapped between two TIA Portal instances:** when YAML screens were exported or imported in
+  two TIA Portal instances at the same time, TIA Portal Openness could mix up the `.yml` files, so screens of one
+  project ended up in the other. Exporting and importing documents (WinCC Unified screens, lists, scripts, tags and
+  the task scheduler, SIMATIC SD and hardware) now runs one at a time on the whole PC, also across processes. Other
+  tools on different instances still run in parallel. A screen export also checks that the file holds that screen.
+- **`tia_hmi_unified_layers` on V21.1** no longer restores a screen from the backup only because the import reordered
+  its dynamizations or events. Their content is still compared, in any order (also for `tia_hmi_unified_draw`).
+- **HMI tag properties on TIA Portal V20:** `tia_hmi_unified_attribute_info` with a `tag:` target no longer fails with
+  the Openness error "Property : ConfirmationType not found". It returns the names and values of the tag's properties
+  and says that TIA Portal did not report which of them can be written, as `tia_hmi_unified_tag_details` does since
+  2.25.0.
+
 ## 2.25.0 – 15 December 2026
 
 New TIA Portal instances from the AI, safer block edits, PLC refactoring, tests without PLCSIM and the live WinCC
