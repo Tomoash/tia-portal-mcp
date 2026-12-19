@@ -1,4 +1,4 @@
-# TIA MCP skills 2.25.0
+# TIA MCP skills 2.26.0
 
 Ready-made procedures for AI agents that work with Siemens TIA Portal through the TIA MCP server. Each skill tells the agent which TIA MCP tools to call, in which order, and where to stop and ask the user. The skills contain no code; they need TIA MCP installed and registered in the AI client (installer: <https://benesl-automation.cz/en/tia-mcp/>).
 
@@ -6,6 +6,7 @@ Ready-made procedures for AI agents that work with Siemens TIA Portal through th
 
 - **Claude Code (plugin):** `/plugin install tia-mcp --marketplace Tomoash/tia-portal-mcp` (Claude Code 2.1.275 or later), or in two steps `/plugin marketplace add Tomoash/tia-portal-mcp` and `/plugin install tia-mcp@benesl-automation`.
 - **Any agent with Agent Skills (skills.sh):** `npx skills add Tomoash/tia-portal-mcp`.
+- **GitHub Copilot CLI:** `copilot plugin marketplace add Tomoash/tia-portal-mcp`, then `copilot plugin install tia-mcp@benesl-automation` (Agent Plugins manifest `plugin.json`).
 - **OpenAI Codex by hand:** copy the `skills/tia-*` folders to `~/.agents/skills/` (all projects) or to `.agents/skills/` in a repository.
 - **With TIA MCP installed:** `Install_Clients.bat` installs the skills for Claude Code and Codex automatically (`scripts\install_playbooks.py --user --lang en|cs`, Czech version included).
 
@@ -14,6 +15,7 @@ Ready-made procedures for AI agents that work with Siemens TIA Portal through th
 | Skill | |
 |---|---|
 | `tia-getting-started` | Use at the start of any work with TIA Portal through TIA-MCP – connecting to TIA, project overview, write mode and the rules for working safely. |
+| `tia-batch-backups` | Use when the user wants to run TIA MCP tools without chat (script, batch, CI) or back up the open project regularly with archive rotation. |
 | `tia-compare-reference` | Use when the user wants to compare two projects or lines, see what changed against a reference or a released version, find a similar older project for a new specification or search across all company projects. |
 | `tia-documentation` | Use when the user wants to document blocks (titles, network and variable comments), block help for Shift+F1, a fault table, an operating manual or handover documentation. |
 | `tia-drives` | Use for SINAMICS drives in Startdrive – drive and telegram overview, checking and comparing parameters, parameter export, copying between drives and firmware change. |
@@ -30,6 +32,7 @@ Ready-made procedures for AI agents that work with Siemens TIA Portal through th
 | `tia-safe-change` | Use when the user wants to change a PLC program (new block, logic change, tags) – a plan with approval, snapshots, compile and review. |
 | `tia-safety` | Use for work with the safety program (F-CPU, F-blocks) – overview and fingerprint of the F-program, review, F-logic from a cause and effect matrix, Safety Administration and validation. |
 | `tia-service-diagnostics` | Use when a machine is stopped or reports a fault and the service technician is looking for the cause – diagnosis from the program, alarms and online values. |
+| `tia-simit` | Use for virtual commissioning with SIMIT – simulation status and control, snapshots of the initial state, model signals over OPC UA, SIMIT + PLCSIM scenarios and a virtual FAT with the plant model from SIMIT. |
 | `tia-software-units` | Use when the user wants to split a PLC program into Software Units (technological units, namespaces, published blocks and relations). |
 | `tia-system-design` | Use to design the control system of a machine or line – I/O budget, station split, CPU choice, F-modules, PROFINET and IP plan, bill of materials – and to create the designed hardware in TIA. |
 | `tia-translate-texts` | Use when the user wants to translate a TIA project (alarms, comments, HMI texts) into another language, optionally with a company glossary. |

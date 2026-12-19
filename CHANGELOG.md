@@ -2,6 +2,77 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.26.0 – 19 December 2026
+
+Two new MCP servers next to the TIA Portal server, SIMATIC AX and WinCC V8 (classic, preview), and 41 new tools for
+PROFINET, card wiring, online CPU service, order and HMI generators, drives, data exchange, SIMIT, safety and company standards.
+604 tools. The new tool groups are in the `full` profile only, so the smaller profiles keep their size.
+
+- **PROFINET without PRONETA:** `tia_pn_scan` reads the real network (DCP, SNMP and LLDP neighbours) and flags
+  duplicate names and IP addresses, `tia_pn_compare` compares it with the project and prepares a change plan,
+  `tia_pn_generate` proposes IP addresses, PROFINET names and cabling, `tia_io_reserve` counts spare I/O per module and
+  `tia_pn_diagram` draws the network as SVG, PDF, PNG, interactive HTML or an Excel hardware configuration. The scan can
+  also read the real modules in each station (order number, firmware, serial number) and compare them slot by slot.
+  Also available as the stand-alone PROFINET Tool app.
+- **Card wiring from the project:** `tia_io_wiring` lists the settings of every I/O, safety and communication card
+  channel by channel in plain words: measurement type and range (for example current, 2-wire transducer, 4–20 mA),
+  1oo1 or 1oo2 evaluation and the channel pair, sensor supply, short-circuit test, discrepancy, ET 200SP potential
+  group and the CM PtP port (interface, protocol, baud rate, parity). Parameter codes are translated with the Openness
+  hardware parameter description installed with TIA Portal. A "check wiring" list flags, for example, a second channel
+  of a 1oo2 pair with its own tag or wire-break diagnostics switched off on a 4–20 mA input. Export to Excel, HTML, PDF,
+  CSV for EPLAN and a network drawing, with a link to the page of the downloaded manual. Read-only.
+- **Online CPU service:** `tia_cpu_service` reads a real CPU over its Web API (overview, syslog, memory card, I&M, CPU
+  backup, F-signature compared with the project), `tia_cpu_service_write` restores a backup, switches RUN/STOP, sets
+  the time and manages files, `tia_proneta` runs PRONETA Professional without its GUI and `tia_sat` uses the SIMATIC
+  Automation Tool SDK. Changes to a real device run only as a step of an approved plan.
+- **Order and HMI generators:** an order (XLSX or chat) built from library modules becomes one plan with hardware, PLC
+  tags, unit blocks with instances and the HMI (`tia_modules`, `tia_order_template`, `tia_order_preview`,
+  `tia_order_plan`). `tia_hmi_rules_preview` and `tia_hmi_rules_apply` generate WinCC Unified screens from the PLC
+  program by rules and regenerate them without overwriting manual changes. `tia_alarms_from_db_comments` creates
+  Unified alarms from DB member comments.
+- **Device manuals:** `tia_device_docs` shows the wiring page, the diagnostics table row and the cause and remedy of a
+  drive fault from Siemens manuals that the user downloads to the PC. No Siemens documents are bundled.
+- **Drive migration:** `tia_drive_migrate` converts parameters from STARTER, SCOUT, Drive ES and MICROMASTER 4 to
+  Startdrive (MM4 to G120, G120 FW 3 to FW 4, S120 to S220) and finds the drive calls in the PLC program;
+  `tia_drive_dcc_convert` converts a DCC chart for G220. SINAMICS G200 and G210 are supported.
+- **Data and exchange:** `tia_format_benchmark` (SimaticML XML compared with SIMATIC SD), `tia_hw_lifecycle` (product
+  lifecycle and successor), `tia_s7_1200_g2_check` (S7-1200 G1 to G2), `tia_tst_check` (AML from the TIA Selection
+  Tool), `tia_eplan_exchange` (AML for EPLAN, I/O channel list, ECAD vs. TIA differences) and `tia_opcua_companion`
+  (OPC UA companion specification to UDTs, DBs and a server interface, including the reference namespace).
+- **SIMIT, backups and command line:** seven `tia_simit_*` tools control SIMIT, its snapshots and signals and run
+  virtual commissioning scenarios with PLCSIM Advanced; `tia_vfat_run` can use the SIMIT plant model.
+  `tia_backup_schedule` backs up the open project at an interval with archive rotation. The `tia-mcp` command line runs
+  any tool or a batch file without chat. SIMIT support has not yet been tested against a real SIMIT installation.
+- **Safety and security:** `tia_safety_ce_extract` extracts the cause and effect matrix from the F-program and compares
+  it with the specified one, `tia_security_service_map` maps open services and encryption per PLC against IEC 62443-3-3
+  and `tia_deadlock_review` finds deadlocks in CASE state machines, GRAPH sequences, handshakes and locks.
+- **Company standard in layers** (company, customer, order): `tia_standard_manage`, `tia_standard_derive` (a standard
+  derived from an existing project) and `tia_testsuite_export` (rules and test cases for the TIA Portal Test Suite).
+  The standard can be checked on every write, with a warning or a block, and the AI cannot relax it.
+- **Fixes:** LAD blocks with an upper-case box output such as `OUT1`, `tia_workspace` push after a rejected compile,
+  TIA Portal V15.1 and V16, and `tia_call_tool` on an instance where someone else opened the project later.
+
+- **SIMATIC AX module** (`ax_server.py`, 23 `ax_*` tools) for SIMATIC AX Logic Control Engineering: creates projects
+  and adds dependencies, builds with `apax` and returns compiler errors as a list with file, line and source line, runs
+  AxUnit tests on the PC with failed assertions and code coverage, generates Structured Text and AxUnit tests from a
+  block interface, converts SCL and SIMATIC SD sources from TIA Portal to AX (timers, typed literals, OBs and DBs),
+  reviews `.st` files with the TIA MCP SCL rules, and exports an AX library to a TIA Portal global library (hybrid
+  projects); `ax_motion` adds Motion Control technology objects. Writes respect read-only mode and are logged. Loading to a PLC and RUN/STOP must be enabled by the PC
+  administrator, need a preview with a one-time confirmation and the PLC IP address typed again. Tested with apax 4.5
+  on SDK 2510 and 2610.
+- **WinCC V8 module, preview** (`wincc_server.py`, 14 `wincc_*` tools) on top of the WinCC V8 REST API (Connectivity
+  Pack): tag, logging and alarm configuration, runtime values, archived values and alarm lists, a JSON snapshot of the
+  configuration with a diff, checks of alarms and tags, and a comparison of WinCC tags with the PLC in TIA Portal.
+  Writing runtime values is off until the PC administrator enables it. Tested against a simulated REST service, not
+  yet against a live WinCC V8.2.
+- **WinCC Unified:** `tia_hmi_unified_graphics` lists, imports (single images or a whole folder), exports and deletes
+  project graphics such as logos and icons. Bulk Unified tools now see screens in screen groups. Properties that
+  TIA Portal Openness offers only as attributes (`WindowFlags`, `ToolBar.Visible`, alarm view header settings…) can be
+  read and written. `tia_hmi_unified_set_faceplate_interface` binds the interface of a Custom Web Control to tags, and
+  `tia_hmi_unified_set_properties_bulk` can change matching objects on all screens at once, with a dry run first.
+- **System design:** `tia_architecture_plan` warns when the active TIA Portal version has no STEP 7 Professional
+  licence key, and the design and hardware plan mention the password for the CPU's confidential configuration data.
+
 ## 2.25.1 – 16 December 2026
 
 Bugfix release. 563 tools.

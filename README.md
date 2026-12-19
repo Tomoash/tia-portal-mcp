@@ -5,7 +5,8 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **563 tools** in version 2.25.1, 260 of them can change the project, the rest only read
+- **604 tools** in version 2.26.0, 271 of them can change the project, the rest only read
+- Separate modules for **SIMATIC AX** (23 tools) and **WinCC V8** classic (14 tools, preview)
 - Runs **locally on your Windows computer**, next to TIA Portal
 - **Every write is backed up first**, logged and can be rolled back
 - Reading and analysis are **free**; writing needs a PRO licence (free 7-day trial)
@@ -58,7 +59,7 @@ project never has to leave your computer.
 
 ## Skills for Claude Code and Codex
 
-The [`skills/`](skills/) folder holds 22 ready-made procedures for AI agents: getting started, safe PLC changes,
+The [`skills/`](skills/) folder holds 24 ready-made procedures for AI agents: getting started, safe PLC changes,
 review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, documentation, service
 diagnostics and more. Each one tells the agent which TIA MCP tools to use, in which order, and when to stop and ask
 you. They contain no code and work only together with an installed TIA MCP.

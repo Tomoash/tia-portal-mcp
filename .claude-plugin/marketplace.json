@@ -1,7 +1,7 @@
 {
   "name": "benesl-automation",
   "description": "Ready-made procedures (skills) for Siemens TIA Portal with the TIA MCP server: getting started, safe PLC changes, review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, service diagnostics, documentation and more. Requires TIA MCP on a Windows PC with TIA Portal.",
-  "version": "2.25.0",
+  "version": "2.26.0",
   "owner": {
     "name": "Benešl Automation",
     "url": "https://benesl-automation.cz"
@@ -11,7 +11,7 @@
       "name": "tia-mcp",
       "source": "./",
       "description": "Ready-made procedures (skills) for Siemens TIA Portal with the TIA MCP server: getting started, safe PLC changes, review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, service diagnostics, documentation and more. Requires TIA MCP on a Windows PC with TIA Portal.",
-      "version": "2.25.0",
+      "version": "2.26.0",
       "homepage": "https://benesl-automation.cz/en/tia-mcp/"
     }
   ]

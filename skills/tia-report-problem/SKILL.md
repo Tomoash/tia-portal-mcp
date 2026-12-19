@@ -11,3 +11,6 @@ description: "Use when the user wants to report a TIA-MCP bug or problem to the 
    sent (anonymised, without project name and paths).
 3. Show the preview to the user and ask whether to send it and to which e-mail the answer should go.
 4. Send only after consent (`send_token` from the preview, optionally `contact_email`) and tell the report number.
+
+TIA Portal crash: the tool that reported the error is often not the one that crashed TIA – Openness reports the broken
+connection only on the next call. Put the preceding steps (what happened just before the crash) in the description.
