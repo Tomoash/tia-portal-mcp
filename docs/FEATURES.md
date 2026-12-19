@@ -1,6 +1,6 @@
 # What TIA MCP can do
 
-TIA MCP 2.26.0 gives an AI assistant 604 tools for a live Siemens TIA Portal project. Below are the tasks people use it
+TIA MCP 2.26.1 gives an AI assistant 604 tools for a live Siemens TIA Portal project. Below are the tasks people use it
 for most, with screenshots from real demo projects. Screenshots of the TIA MCP web interface show the Czech interface;
 it is also available in English, German and Polish.
 
@@ -92,7 +92,7 @@ Tags, alarms and screens exported to BAVIS, a web SCADA by Benešl Automation, w
 The AI scans the real PROFINET network without PRONETA, compares it with the project (missing and extra devices,
 names, IP addresses, firmware, cabling) and prepares the changes for approval. It proposes IP addresses, device names
 and cabling for a new line, counts spare I/O per module and draws the network as PDF or interactive HTML. The same
-functions are in the stand-alone PROFINET Tool app.
+functions are in the stand-alone PNscope app, included in the TIA MCP licence or sold on its own.
 
 ## Card wiring from the project
 

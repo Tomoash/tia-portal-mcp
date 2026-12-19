@@ -2,6 +2,20 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.26.1 – 20 December 2026
+
+The stand-alone PROFINET Tool app from 2.26.0 is now called **PNscope** and can also be bought on its own.
+
+- **PNscope** scans a PROFINET network, compares it with the TIA Portal project, counts spare I/O and draws the
+  network. It is included in every TIA MCP PRO and ENTERPRISE licence. Without TIA MCP it can be licensed separately:
+  7-day free trial, then €3 per month or €30 per year per computer (<https://benesl-automation.cz/en/pnscope/>).
+  A PNscope licence does not unlock TIA MCP.
+- The app has a Licence page (status, hardware ID, activation with an order code or an offline licence key, renewal)
+  and starts from `PNscope.bat` or the Start menu. `PROFINET_Tool.bat` still works and starts PNscope.
+- Starting only PNscope on a PC does not start the TIA MCP trial; the trial starts with the first write to a project.
+
+604 tools, unchanged.
+
 ## 2.26.0 – 19 December 2026
 
 Two new MCP servers next to the TIA Portal server, SIMATIC AX and WinCC V8 (classic, preview), and 41 new tools for
