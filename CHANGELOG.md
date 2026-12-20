@@ -2,6 +2,31 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.27.0 – 20 December 2026
+
+PNscope can now diagnose a PLC without TIA Portal, runs in the background with a tray icon and has its own installer.
+
+- **PNscope Data PLC** reads a CPU over S7CommPlus (S7+) with TLS, read only: CPU state and cycle times, blocks with
+  the time of the last change, variables by name with live values (optimized and standard DBs, no PUT/GET), inputs and
+  outputs by address with comments from the project, active alarms, the diagnostic buffer, value snapshots with
+  comparison and a device report (XLSX). The CPU certificate is pinned by its fingerprint; the password is kept in
+  memory only. The S7+ client is also published on its own as
+  [s7plus-open](https://github.com/Tomoash/s7plus-open) (Python, C#, C and C++).
+- **Analyzer** for logging chosen variables over time from 0.1 s: a large real-time chart (strips or one shared axis,
+  full screen, zoom, pause), any number of cursors with value tables and differences, statistics of a section, edge
+  and level search, times between events, derived signals, comparison with another recording, start on a condition
+  with pre-trigger, daily files, saved variable sets, and export to XLSX, CSV or PNG.
+- **PLC status page**: operating state and mode switch over the CPU Web API, or over classic S7 when the web server
+  is off. RUN/STOP only by a named user with the right permission, after a confirmation, and logged.
+- **Tray app and installer**: PNscope.exe starts without a console window, a click on the tray icon opens the app
+  in the browser, a second start opens the running app. A separate PNscope-v2.27.0-Setup.exe installs it without
+  admin rights. Npcap for the network scan is not bundled (its licence does not allow it): the installer checks for it
+  and opens the official download page if it is missing.
+- **PROFINET scan** shows on which PLC interface and port each device hangs and through how many switches.
+- Preview, not yet checked on a real drive: reading SINAMICS drives directly (actual values, status word, faults),
+  shown only when started with `--preview`.
+
+604 tools, unchanged.
 ## 2.26.1 – 20 December 2026
 
 The stand-alone PROFINET Tool app from 2.26.0 is now called **PNscope** and can also be bought on its own.
