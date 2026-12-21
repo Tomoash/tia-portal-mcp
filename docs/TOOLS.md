@@ -1,6 +1,6 @@
 # TIA MCP tool reference
 
-Version 2.27.1: 604 tools, 271 of them can change the project (marked **W**). Every other tool only reads.
+Version 2.28.0: 607 tools, 273 of them can change the project (marked **W**). Every other tool only reads.
 The separate SIMATIC AX (23) and WinCC V8 (14, preview) modules are listed at the end.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.
@@ -53,7 +53,7 @@ SCL, LAD, FBD, DBs and UDTs, block interfaces, tags, libraries, compile and down
 | `tia_export_block` |  | Exports a PLC block to a SimaticML (XML) file at export_path – for archiving, comparison or transfer to another project (tia_import_block). |
 | `tia_export_data_type` |  | Exports a PLC data type (UDT) to a SimaticML (XML) file at export_path – for archiving or transfer to another project (tia_import_data_type). |
 | `tia_export_tag_table` |  | Exports a PLC tag table to a SimaticML (XML) file at export_path – for archiving or transfer to another project (tia_import_tag_table). |
-| `tia_get_start_values` |  | StartValues (factory parameters) from a DB – for parameter tables in operating manuals. |
+| `tia_get_start_values` |  | StartValues (factory parameters) of a DB including UDT members and array elements; block_name may be a list. |
 | `tia_global_library_infos` |  | Known global libraries (without opening them): name, path. |
 | `tia_import_block` | **W** | Imports a block from an XML file (Override). |
 | `tia_import_data_type` | **W** | Imports a UDT from XML. ignore = ['missing_references'] (UDT refers to a missing type – imported inconsistent), 'structural_changes', 'unit_attributes'; cultures = 'activate' \| 'skip' (TIA V20+). |
@@ -77,7 +77,7 @@ SCL, LAD, FBD, DBs and UDTs, block interfaces, tags, libraries, compile and down
 | `tia_read_tag_table` |  | Content of a PLC tag table as SimaticML (XML) – table_name is a name or path from tia_list_tag_tables. |
 | `tia_rename_block_variable` | **W** | Renames a block interface variable including all usages in the code (both SCL and LAD/FBD). |
 | `tia_rename_plc_tag` | **W** | Renames a PLC tag (updates usages in TIA blocks symbolically). |
-| `tia_set_start_values` | **W** | Sets the StartValue of DB/FB members by path: {"Pamet.MaxVal": "6.0", "Enable": "TRUE"}. |
+| `tia_set_start_values` | **W** | Sets the StartValue of DB/FB/UDT members by path: {"Pamet.MaxVal": "6.0", "Arr[2]": "7"}. |
 | `tia_update_block_interface` | **W** | Modifies the interface of an existing block (export → XML → import): add=[{section, name, datatype, comment?, start_value?}] or {section: [...]}, remove=[names], change={name: {datatype?, comment?, start_value?}}. |
 | `tia_write_block_source` | **W** | Overwrites an existing block's XML content (a snapshot of the original state is saved automatically). |
 
@@ -112,7 +112,7 @@ Reading blocks and DBs, cross references, call hierarchy, comparison.
 | `tia_read_data_type` |  | Definition of a PLC data type (UDT) as SimaticML (XML): members, types, default values and comments. |
 | `tia_read_db_structure` |  | Structure of a DB/instance DB/UDT: flat list of members (path, datatype, start_value, comment) + tree. |
 
-## HMI – WinCC Unified and Comfort (53)
+## HMI – WinCC Unified and Comfort (52)
 
 Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screenshots.
 
@@ -138,7 +138,6 @@ Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screen
 | `tia_hmi_unified_faceplate_types` |  | Faceplate types in the project library with versions, native size and interface property names (determined using a temporary container on the helper screen '__mcp_probe', which is then deleted). |
 | `tia_hmi_unified_find_items` |  | Finds objects across screens by name / type / text regex. |
 | `tia_hmi_unified_fix_migration` | **W** | Automatic fixes after a Comfort→Unified migration: screen names with '\' (+ scripts), nonexistent tags with commas/dots. |
-| `tia_hmi_unified_graphics` | **W** | Project graphics (images for graphic views, buttons and symbols of WinCC Unified; shared by the whole project). |
 | `tia_hmi_unified_import_alarms_csv` | **W** | Bulk create / update of WinCC Unified discrete and analog alarms from a CSV in the export format (tia_hmi_unified_export_alarms_csv:… |
 | `tia_hmi_unified_import_tags_csv` | **W** | Bulk creation/update of HMI tags from CSV (header as in the export; name is required, other columns are set via set_tag – DataType, Connection, PlcTag, Address, AcquisitionCycle, InitialValue…). |
 | `tia_hmi_unified_lint` |  | Checks a Unified HMI without compiling, including a check against the PLC. |
@@ -273,7 +272,7 @@ Code review, safety report, change report, I/O checklist, operator manuals, tran
 | `tia_block_doc_context` |  | Everything needed to document a block in one call: interface, code (SCL / LAD-FBD pseudo logic), existing titles and comments, what is missing, callers, suggested language. |
 | `tia_change_report` |  | Readable change report between project versions (git repo from tia_export_project_to_text): blocks (interface, network diffs), safety blocks, UDTs, tags, hardware – as Markdown. |
 | `tia_dump_all` |  | Export the whole project (JSON + XML) to a folder; git_commit=True commits the result. |
-| `tia_export_io_checklist` |  | FAT/SAT I/O checklist as XLSX (address, tag, type, comment, table + OK/NOK, date, tester, note columns). |
+| `tia_export_io_checklist` |  | Checklists and protocols as XLSX filled from the project. |
 | `tia_export_project_texts` |  | Exports project texts to XLSX (translations): source language (default reference language) and target language (must be active). |
 | `tia_export_project_to_text` |  | Deterministic text export of the project (blocks, UDT, tags, HW) for git diff/commit. |
 | `tia_generate_call_hierarchy` |  | Call hierarchy of the PLC blocks as a Mermaid graph (OB → FB/FC → …) – for documentation or to understand the program structure. |
@@ -324,7 +323,7 @@ PLC alarm export and import, alarm tables, alarms from a list.
 
 | Tool | | Description |
 |---|---|---|
-| `tia_alarm_table` |  | Fault table XLSX: WinCC Unified alarms + Program_Alarm/ProDiag (source, name, text, class, trigger, info) with empty cause / remedy columns for the operator manual. |
+| `tia_alarm_table` |  | Fault table XLSX: WinCC Unified alarms + Program_Alarm/ProDiag (source, name, text, class, trigger, info; ProDiag also supervision type and block) with cause / remedy columns to fill in for the operator manual. |
 | `tia_alarms_from_list` | **W** | Bit alarms from a list: PLC DB with a Word array (bit = alarm), HMI tags and WinCC Unified discrete alarms (trigger tag + bit, class, text). |
 | `tia_plc_alarms_export` |  | Export PLC alarms to XLSX: Program_Alarm instance texts, alarm text lists, ProDiag supervisions (S7-1500), alarm classes. |
 | `tia_plc_alarms_import` | **W** | Import PLC alarms from XLSX (texts \| textlists \| supervisions \| classes). |
@@ -617,13 +616,14 @@ The I/O checklist ticks itself off: inputs from the Web API or PLCSIM (time, who
 |---|---|---|
 | `tia_io_test` | **W** | Live I/O test during commissioning: the I/O checklist ticks itself off (time, who, value), XLSX protocol. |
 
-## Hardware – modules (4)
+## Hardware – modules (5)
 
 Free slots, moving and copying modules, swapping for another type while keeping the configuration, module description.
 
 | Tool | | Description |
 |---|---|---|
 | `tia_change_module_type` | **W** | Replaces a module / CPU with a compatible type or another firmware version while keeping the configuration (DeviceItem.ChangeType) – e.g. |
+| `tia_device_manage` | **W** | Managing devices and modules of the project: action = rename (new_name; the device, or the module in item_path), delete (the whole device, or the module in item_path), pn_number (PROFINET device number of an IO station; without number it… |
 | `tia_move_module` | **W** | Moves (or with copy=True copies) a module to another rack position – also into another device (target_device); parameters and addresses go with it. |
 | `tia_plug_locations` |  | Rack slots of a device (read only): occupied positions (module, TypeIdentifier, path) and free positions (GetPlugLocations) – basis for tia_plug_module / tia_move_module. |
 | `tia_update_module_description` | **W** | Updates module descriptions (ModuleDescriptionUpdater – a newer HSP/GSD revision in the catalog). |
@@ -686,13 +686,14 @@ Symbol library objects to dynamic SVG widgets, truncated texts and characters in
 | `tia_hmi_unified_fit_texts` | **W** | Texts that do not fit after a Comfort→Unified migration and end with "…" (buttons, text fields, labels): measures the text in the runtime language (runtime_language, e.g. |
 | `tia_hmi_unified_fix_alarm_texts` | **W** | Fixes double-escaped characters in WinCC Unified alarm texts after a migration (runtime shows "--&gt;" instead of "-->"): '&amp;gt;' → '&gt;', also &amp;lt; &amp;amp; &amp;quot; &amp;#NNN; – discrete and analog alarms, all languages,… |
 
-## HMI – Unified script review and custom widgets (2)
+## HMI – Unified script review and custom widgets (3)
 
 Review of screen and global module JavaScript, offline test of module functions in Node.js with a runtime mock, a Custom Web Control skeleton and a dynamic SVG widget from a description.
 
 | Tool | | Description |
 |---|---|---|
 | `tia_hmi_unified_generate_widget` | **W** | Custom WinCC Unified object from a description. |
+| `tia_hmi_unified_graphics` | **W** | Project graphics (images for graphic views, buttons and symbols of WinCC Unified; shared by the whole project). |
 | `tia_hmi_unified_script_review` |  | Reviews WinCC Unified JavaScript and tests functions of global modules offline. |
 
 ## HMI – Comfort and migration (6)
@@ -763,7 +764,7 @@ Transactions with rollback on error, download to a folder or card, .psc files, D
 | Tool | | Description |
 |---|---|---|
 | `tia_db_load_values` | **W** | Writes ACTUAL values of data blocks into the running PLC (TIA V21 ValueService): source = snapshot (snapshot from the project) \| start_values. |
-| `tia_db_snapshot` | **W** | Snapshot of the ACTUAL values of data blocks (TIA V21 ValueService): create=True connects to the PLC, stores the actual values as a snapshot in the project and returns them (the members' 'Snapshot' attribute; out_dir also saves a JSON). |
+| `tia_db_snapshot` | **W** | Snapshot of the ACTUAL values of data blocks (TIA V21 ValueService): create=True connects to the PLC, stores the actual values as a snapshot in the project and returns them (the members' 'Snapshot' attribute; out_dir also saves all values… |
 | `tia_download_to_folder` |  | Downloads the PLC (HW + SW) into a FOLDER instead of a device – image for a SIMATIC Memory Card (S7_JOB.S7S, SIMATIC.S7S). |
 | `tia_export_psc` |  | Exports the PC station configuration to a .psc file for the SIMATIC card reader (PC systems: Software Controller, Open Controller, IPC with applications). |
 | `tia_online_connect` |  | Online connection to a CPU answering the login dialogs: address = CPU IP address (TIA V21 GoOnline(ConfigurationAddress)), access-level password / user login only via password_file / password_env, the PLC TLS certificate is reported… |
@@ -944,7 +945,7 @@ TIA connection, status, snapshots and restore, plans with approval, write mode, 
 | `tia_search` |  | Full-text search via the index (tia_build_index): FTS5 syntax ('ventil*', '"FB_AI" AND limit', 'name:FB_*'), falls back to LIKE on a syntax error. |
 | `tia_set_write_mode` |  | Switch write mode: 'read_only' (no tool may change the project) or 'write'. |
 | `tia_ui_dialogs` |  | Open dialogs in TIA Portal that block Openness (the main window is disabled). |
-| `tia_where_used` |  | Where a symbol (tag, DB, block, #variable) is used – via the index (fast, offline). |
+| `tia_where_used` |  | Where a symbol (tag, DB, block, #variable) is used – via the index (fast, offline), searches the symbol text. |
 
 ## Backup vs. project diff (1)
 
@@ -978,9 +979,9 @@ Checking the project against the company standard (naming, languages, library wi
 | `tia_standard_manage` |  | Company standard in layers company → customer → order (files only, no TIA). |
 | `tia_testsuite_export` |  | Export for TIA Portal Test Suite, without TIA (files to out_dir only). |
 
-## Requirements, system design and project comparison (4)
+## Requirements, offers, system design and project comparison (4)
 
-Analysis of the customer's requirements (requirements with IDs, missing information), automation system design (I/O budget, stations, CPU, network, bill of materials) and comparison of two projects as a whole.
+Analysis of the customer's requirements (requirements with IDs, missing information), estimate of hours and hardware by company norms, extra work against the offer, automation system design (I/O budget, stations, CPU, network, bill of materials) and comparison of two projects as a whole.
 
 | Tool | | Description |
 |---|---|---|
@@ -1031,7 +1032,7 @@ Address map and free addresses, block copy with text replacement, program checks
 | `tia_tags_for_module` | **W** | Creates PLC tags for the FREE channels of a module (channels that already have a tag are skipped) – after plugging a new module. |
 | `tia_watch_table_from_block` | **W** | Commissioning watch table from a block: instance interface (Input/Output/InOut/Static, .Q/.ET/.CV for timers and counters, display format by type) and the global operands the block reads and writes. |
 
-## Programmer convenience (7)
+## Programmer convenience (8)
 
 Opening a block or table in the TIA editor, a compile-fix loop with error causes and code snippets, bulk renaming in one transaction, project notes for the AI and magic numbers to constants.
 
@@ -1041,6 +1042,7 @@ Opening a block or table in the TIA editor, a compile-fix loop with error causes
 | `tia_compile_explain` |  | Explains a PLC compile error without TIA Portal: for the message text (EN / DE / CS, copied from TIA) returns the cause, the fix steps and the TIA-MCP tools that fix it (catalogue "message → cause → fix"). |
 | `tia_compile_fix` |  | Compiles the PLC software (or only block_name) and prepares the errors for fixing: grouped by block and cause (undefined variable, data types, unknown instruction, missing parameter, instance DB, changed interface, syntax…), with a code… |
 | `tia_extract_constants` | **W** | Magic numbers in an SCL block → named constants. |
+| `tia_plc_tree` | **W** | PLC program tree: folders, moves, deletion and block numbers. |
 | `tia_project_notes` |  | Project notes for the AI (like CLAUDE.md, but for a TIA project): machine and process, conventions, decisions, pitfalls, work status. |
 | `tia_rename_bulk` | **W** | Bulk renaming of PLC objects in one step: kinds = block \| data_type \| tag \| tag_table \| watch_table (default ['block']). |
 | `tia_show` |  | Opens an object in the TIA Portal editor (the TIA window switches to it) – after a block is created or fixed the user sees it straight away. |
@@ -1186,22 +1188,23 @@ Siemens manuals of I/O modules, PLCs and drives downloaded to this PC after you 
 |---|---|---|
 | `tia_device_docs` |  | Wiring knowledge base – Siemens data sheets and manuals (I/O modules, CPUs, IMs, drives) downloaded DIRECTLY TO THIS PC for own use (the Siemens terms do not allow redistributing them; TIA-MCP only contains links). |
 
-## Data, formats and exchange (6)
+## Data, formats and exchange (7)
 
-XML vs SIMATIC SD measurement, hardware lifecycle (Siemens Product Information API), S7-1200 G1 → G2 migration, checking and fixing AML from the TIA Selection Tool, EPLAN in both directions and an OPC UA companion specification wizard.
+XML vs SIMATIC SD measurement, hardware lifecycle (Siemens Product Information API), S7-1200 G1 → G2 migration, checking and fixing AML from the TIA Selection Tool, EPLAN in both directions, an OPC UA companion specification wizard and MTP (VDI/VDE/NAMUR 2658) for PCS neo.
 
 | Tool | | Description |
 |---|---|---|
 | `tia_eplan_exchange` |  | EPLAN ↔ TIA in both directions. action = design_aml (design from tia_architecture_propose out_json → AML for EPLAN 'PLC → Import data', TIA AutomationML format; devices, modules, IPs, signals as tags) \| io_channels (I/O channels of PLC d… |
 | `tia_format_benchmark` |  | Measures which program read format is cheaper for AI: SimaticML (XML) vs SIMATIC SD (.s7dcl + .s7res, TIA V20+) and the tia_read_block_scl output – bytes, tokens (tiktoken, otherwise an estimate) and export time per block, totals and a r… |
 | `tia_hw_lifecycle` |  | Hardware lifecycle audit: for each order number (MLFB) of the project (or mlfbs) the Siemens phase (PM300 delivery release, PM400 phase-out announcement, PM410 product cancellation, PM490 discontinued), availability level 1–6, successor… |
+| `tia_mtp` |  | Module Type Package (MTP, VDI/VDE/NAMUR 2658) for PCS neo and other process orchestration layers; does not change the project. |
 | `tia_opcua_companion` |  | OPC UA companion specification wizard (NodeSet2 XML, e.g. OPC 40001 Machinery, PackML). |
 | `tia_s7_1200_g2_check` |  | Assesses the S7-1200 G1 → G2 migration (G1 phase-out, PM400 11/2026): for each S7-1200 G1 PLC the G2 CPU successor and SM / SB / CM replacements per the Siemens Migration overview, what G2 does not offer yet (PROFIBUS, CAN, IO-Link, ener… |
 | `tia_tst_check` |  | Checks and fixes an AML from the TIA Selection Tool (Export → TIA Portal / ECAD) before importing it into TIA: duplicate device names (→ _2), missing / duplicate IP addresses (→ next free one from subnet, from .10), missing firmware (fro… |
 
 ## PROFINET network and I/O reserves (6)
 
-Scanning the real network without PRONETA (DCP, SNMP, LLDP), comparison with the project and a change plan, generator of IPs, names and wiring, card occupancy and I/O reserves, topology drawing with addresses and tags (SVG, PDF, PNG, interactive HTML).
+Scanning the real network without PRONETA (DCP, SNMP, LLDP), comparison with the project and a change plan, generator of IPs, names and wiring, card occupancy and I/O reserves, card wiring from their settings checked against the scan and diagnostics, topology drawing with addresses and tags (SVG, PDF, PNG, interactive HTML).
 
 | Tool | | Description |
 |---|---|---|

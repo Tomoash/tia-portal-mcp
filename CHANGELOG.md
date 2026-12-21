@@ -2,6 +2,44 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.28.0 – 22 December 2026
+
+Functions that were missing in everyday work. The PLC and hardware tools were tested on trial projects in TIA Portal V20
+and V21 and the WinCC Unified tools in V21.1, and the findings are fixed.
+
+- **Change a DB without losing values:** `tia_download_run_check` lists the DBs whose structure a download changes and
+  what happens to their values. `tia_db_snapshot` saves all values and compares them with an earlier snapshot, and a
+  guided workflow restores the lost ones. A person approves every write to the PLC.
+- **LAD and FBD in Git with their wiring:** diffs also show rewired elements. New repositories have it at once, existing
+  ones are switched on once with `tia_git_commit(…, wiring=True)`. Update TIA MCP for the whole team first.
+- `tia_git_commit(check="warn" | "block")` checks the company rules on the changed objects before the commit.
+- **Who writes this variable:** `tia_where_used(symbol, deep=True)` also finds writes through a structure passed to a
+  block, an FB instance or an assignment of the whole structure.
+- **Offers and extra work** in `tia_requirements`: hours and hardware from your own norms and rates, and a comparison of
+  a new specification with the offer. Missing norms are reported, not estimated.
+- **Protocols** for the control cabinet, FAT, installation and SAT filled from the project
+  (`tia_export_io_checklist(kind=…)`).
+- **Machinery Regulation (EU) 2023/1230**, applicable from 20 January 2027: `tia_security_cra_check` with
+  `regulation="machinery"` checks the software requirements and writes a protocol. It is not a conformity assessment.
+- **`tia_mtp`:** Module Type Package files (VDI/VDE/NAMUR 2658) from PLC data blocks, check and comparison. Screens are
+  not exported.
+- **`tia_plc_tree`** (folders, moving, deleting and numbering of blocks, types and tables) and **`tia_device_manage`**
+  (renaming and removing devices and modules, PROFINET device numbers).
+- **Start values in Excel** with a type check, only changed cells are written back.
+- **Slow WinCC Unified panel:** `tia_hmi_unified_lint(checks=["performance"])` compares screens with the limits of the
+  panel and counts tag reads per second.
+- `tia_explain_status` knows the `MC_` instructions of the S7-1500 and S7-1500T and the full Modbus TCP tables.
+- **Fixed:** FB calls in LAD without a wired EN, removal of call parameters that the block still uses, moving M memory
+  to a DB, DB numbers in the STEP 7 conversion, BICO sources of drives, incomplete snapshots of large DBs, Unified
+  screens drawn through YAML according to real exports of TIA Portal V21.1. SVG widgets can be placed on a screen,
+  `SetBit` from VBScript compiles, and formatted text that TIA rejects is written without formatting, with a warning.
+
+Not yet tested on real equipment: restoring DB values after a download to a PLC, the protocols and the Machinery
+Regulation check on a real project, measurements on a panel and loading an `.mtp` file into SIMATIC PCS neo,
+and the tools for a running WinCC Unified simulation.
+
+607 tools (3 new), 273 of them can change the project.
+
 ## 2.27.1 – 21 December 2026
 
 Bugfix release for 2.27.0.

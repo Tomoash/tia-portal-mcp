@@ -9,6 +9,12 @@ description: "Use to prepare and run FAT/SAT, a virtual FAT in PLCSIM Advanced, 
 Documents: `tia_export_io_checklist` (XLSX with OK/NOK), for an F-CPU `tia_safety_report`, handover document
 `tia_handover_doc`, alarms `tia_alarm_table`.
 
+Protocols filled from the project: `tia_export_io_checklist(kind="panel" | "fat" | "install" | "sat" | "all")` – control
+cabinet check, FAT, installation and SAT (modules, IP, PROFINET names, screens, F-signature, I/O). Add the specification
+with `options={"spec_path": …}`, a performed `tia_io_test` with `io_session`, the company's own checks with `checks_path`.
+Results and measured values are entered by a person, do not fill them in. Tell the user what could not be read
+(`not_read`).
+
 Virtual FAT: `tia_vfat_plan` (scenario from the project) → show it → `tia_download_to_plcsim` → `tia_vfat_run`
 (protocol). Single tests `tia_plcsim_test`, reading and writing signals `tia_plcsim_read` / `tia_plcsim_write`.
 If the program must be checked against machine behaviour (level, temperature, parts on a conveyor), add the

@@ -1,6 +1,6 @@
 ---
 name: tia-requirements-analysis
-description: "Use when the user brings a specification, enquiry or technical spec of a machine (PDF, Word, e-mail) and wants requirements, missing data, questions for the customer or a specification for the project skeleton."
+description: "Use when the user brings a specification, enquiry or technical spec of a machine (PDF, Word, e-mail) and wants requirements, missing data, questions for the customer, a basis for an offer, a list of extra work or a specification for the project skeleton."
 ---
 <!-- tia-mcp-playbook: generated from playbooks/ in TIA-MCP, manual edits are overwritten on update -->
 
@@ -24,5 +24,16 @@ TIA Portal is not needed. You read the customer document; TIA-MCP turns your str
    `tia_projects(action="similar", spec_path=…)`, program skeleton `tia_spec_preview` → `tia_spec_plan`.
 6. At FAT / handover: `tia_requirements(action="trace", spec_path=…, export_dir=…, test_files=[…])` – what is not
    implemented or verified. Put the requirement ID (REQ-012) into the network title or block comment.
+
+Offer and extra work:
+
+1. Company norms, once: `tia_requirements(action="norms", out_path="…\\norms.xlsx")`. The user fills in rates, hours per
+   unit, surcharges and prices. **Never suggest or estimate them yourself.**
+2. `tia_requirements(action="estimate", spec_path=…, rates_path=…, out_path="…\\offer.xlsx", out_md="…\\offer.md")`.
+   If it returns `complete: false`, show `missing` – such an offer must not be sent. Only `out_md` is for the customer;
+   the .xlsx and .json contain internal rates and surcharges. Keep the .json, it is the offered version.
+3. New version of the specification: process it like the first one (action="write") and call
+   `tia_requirements(action="extras", base_path="…\\offer.json", spec_path=…, out_path="…\\extras.xlsx", out_md=…)`.
+   Go through the changes with the user, who decides what is extra work and what was included in the price.
 
 Safety functions and PL / SIL are confirmed by the risk assessment, not by this overview – always tell the user.

@@ -1,4 +1,4 @@
-# TIA MCP skills 2.26.0
+# TIA MCP skills 2.28.0
 
 Ready-made procedures for AI agents that work with Siemens TIA Portal through the TIA MCP server. Each skill tells the agent which TIA MCP tools to call, in which order, and where to stop and ask the user. The skills contain no code; they need TIA MCP installed and registered in the AI client (installer: <https://benesl-automation.cz/en/tia-mcp/>).
 
@@ -27,7 +27,7 @@ Ready-made procedures for AI agents that work with Siemens TIA Portal through th
 | `tia-migration` | Use for migrating older projects – STL/AWL to SCL, WinCC Comfort to Unified, older TIA versions, S7-300/400 blocks, and projects from other PLC platforms. |
 | `tia-network-opcua` | Use for IP addresses and PROFINET names (IP plan in Excel), network topology, connecting devices to PROFINET and the OPC UA server interface for MES or SCADA. |
 | `tia-report-problem` | Use when the user wants to report a TIA-MCP bug or problem to the vendor (Benešl Automation) – choosing recorded errors, a preview of the report and sending it with consent. |
-| `tia-requirements-analysis` | Use when the user brings a specification, enquiry or technical spec of a machine (PDF, Word, e-mail) and wants requirements, missing data, questions for the customer or a specification for the project skeleton. |
+| `tia-requirements-analysis` | Use when the user brings a specification, enquiry or technical spec of a machine (PDF, Word, e-mail) and wants requirements, missing data, questions for the customer, a basis for an offer, a list of extra work or a specification for the project skeleton. |
 | `tia-review` | Use to check the quality of a PLC program, audit a project before handover or check it against the company standard. |
 | `tia-safe-change` | Use when the user wants to change a PLC program (new block, logic change, tags) – a plan with approval, snapshots, compile and review. |
 | `tia-safety` | Use for work with the safety program (F-CPU, F-blocks) – overview and fingerprint of the F-program, review, F-logic from a cause and effect matrix, Safety Administration and validation. |
