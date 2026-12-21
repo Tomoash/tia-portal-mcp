@@ -2,6 +2,17 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.27.1 – 21 December 2026
+
+Bugfix release for 2.27.0.
+
+- **TIA Portal V20:** tools that use the hardware services of a CPU (for example PLC protection and access levels,
+  `tia_plc_protection`) failed with a .NET error, because the Openness assembly `Siemens.Engineering.Contract` from the
+  TIA Portal installation was not found. TIA MCP now also looks for Openness assemblies in `Bin\PublicAPI` of the
+  TIA Portal installation, like the official Siemens resolver does.
+
+604 tools, unchanged.
+
 ## 2.27.0 – 20 December 2026
 
 PNscope can now diagnose a PLC without TIA Portal, runs in the background with a tray icon and has its own installer.
