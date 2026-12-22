@@ -1,6 +1,6 @@
 # TIA MCP tool reference
 
-Version 2.28.0: 607 tools, 273 of them can change the project (marked **W**). Every other tool only reads.
+Version 2.28.1: 607 tools, 273 of them can change the project (marked **W**). Every other tool only reads.
 The separate SIMATIC AX (23) and WinCC V8 (14, preview) modules are listed at the end.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.

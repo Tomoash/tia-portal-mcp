@@ -2,6 +2,20 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.28.1 – 23 December 2026
+
+Bugfix release for 2.28.0.
+
+- **WinCC Unified:** `tia_hmi_unified_screen_items` failed with "Collection was modified" when objects were added to or
+  deleted from the screen in TIA Portal during the read. The list of objects is now taken first and their properties are
+  read afterwards; objects deleted in the meantime are skipped and counted. The other Unified tools read screens, tags
+  and alarms the same way.
+- `tia_hmi_rules_apply` returns the full TIA Portal message when a widget cannot be created and says when the project
+  has to be reopened.
+- Importing a Unified screen from YAML is tried again when another process still holds the file ("Access is denied").
+- **Security:** the web GUI is now built from exactly the library versions that passed the vulnerability check, including
+  `es-toolkit` 1.54.0 (GHSA-mc5p-3gj7-h877).
+
 ## 2.28.0 – 22 December 2026
 
 Functions that were missing in everyday work. The PLC and hardware tools were tested on trial projects in TIA Portal V20

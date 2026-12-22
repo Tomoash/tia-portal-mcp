@@ -1,4 +1,4 @@
-# TIA MCP skills 2.28.0
+# TIA MCP skills 2.28.1
 
 Ready-made procedures for AI agents that work with Siemens TIA Portal through the TIA MCP server. Each skill tells the agent which TIA MCP tools to call, in which order, and where to stop and ask the user. The skills contain no code; they need TIA MCP installed and registered in the AI client (installer: <https://benesl-automation.cz/en/tia-mcp/>).
 

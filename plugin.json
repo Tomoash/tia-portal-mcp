@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tia-mcp",
   "description": "Ready-made procedures (skills) for Siemens TIA Portal with the TIA MCP server: getting started, safe PLC changes, review, FAT and commissioning, WinCC Unified, git and CI, migration, drives, safety, service diagnostics, documentation and more. Requires TIA MCP on a Windows PC with TIA Portal.",
-  "version": "2.28.0",
+  "version": "2.28.1",
   "author": {
     "name": "Benešl Automation"
   },

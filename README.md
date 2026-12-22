@@ -5,7 +5,7 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **607 tools** in version 2.28.0, 273 of them can change the project, the rest only read
+- **607 tools** in version 2.28.1, 273 of them can change the project, the rest only read
 - Separate modules for **SIMATIC AX** (23 tools) and **WinCC V8** classic (14 tools, preview)
 - Runs **locally on your Windows computer**, next to TIA Portal
 - **Every write is backed up first**, logged and can be rolled back
