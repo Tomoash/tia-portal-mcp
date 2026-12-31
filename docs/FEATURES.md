@@ -1,6 +1,6 @@
 # What TIA MCP can do
 
-TIA MCP 2.28.1 gives an AI assistant 607 tools for a live Siemens TIA Portal project. Below are the tasks people use it
+TIA MCP 2.29.0 gives an AI assistant 609 tools for a live Siemens TIA Portal project. Below are the tasks people use it
 for most, with screenshots from real demo projects. Screenshots of the TIA MCP web interface show the Czech interface;
 it is also available in English, German and Polish.
 
@@ -70,6 +70,12 @@ the AI so that only a person approves.
 
 ![A plan waiting for approval](images/gui-workplans.webp)
 
+## Project rules the AI cannot change
+
+You choose protected objects such as F-blocks, tools the AI must not use and whether a real PLC may be touched at all.
+Only a person can change these rules in the web interface, optionally with an administrator password. When a tool needs
+a password, you type it into a window on your computer, so it never appears in the chat.
+
 ## Your projects and company standard
 
 An overview of all your projects, the earlier job most similar to a new assignment, a check against your company standard
@@ -80,6 +86,18 @@ and ready-made playbooks for Claude Code, Codex, Copilot and Cursor.
 ## Test in PLCSIM Advanced
 
 Unit tests with given inputs and expected outputs and a virtual FAT with test scenarios, run on the simulator only.
+
+## Automatic test on a running PLC
+
+The AI writes values to DBs, bit memory and outputs, waits, checks how the program reacts and puts the original values
+back, even when the test fails or is cancelled. The same scenario runs in PLCSIM Advanced and on a real PLC. Writing to
+a real PLC is off until you turn it on, and you confirm a preview with every variable and value. So far tested only
+against simulated CPU responses.
+
+## Compare two versions of an SCL block
+
+The old and the new version of a block run side by side on the PC with the same inputs and clock. You see every cycle in
+which the outputs differ, even for a single cycle, before the change is imported into the project.
 
 ## SCADA from the TIA project
 
@@ -165,3 +183,26 @@ model through Ollama or LM Studio, so the project never leaves the computer.
 ![The copilot with a local model](images/gui-local-ai.webp)
 
 ![The web interface Dashboard: connection, write mode, backups and audit](images/gui-dashboard.webp)
+
+## Siemens Automation Framework
+
+A PLC program is checked against the rules of the Automation Framework V2.2 and V3.0: units, names and numbers,
+namespaces, relations, OB numbers and constants. A skeleton of units and equipment modules is prepared as a plan for
+approval. Tested in TIA Portal V20, V21 and V21.1 with an S7-1500 CPU, firmware 4.
+
+## Your own web pages in the S7-1500
+
+A folder of web pages is uploaded to the web server of the CPU at runtime and without TIA Portal. The preview reports
+what would not work in the CPU, the existing application is backed up and a person approves the upload. Not yet tested on
+a real CPU.
+
+## STEP 7 V5.x, preview
+
+A separate module for the S7-300 and S7-400 reads STEP 7 V5.x projects: blocks as STL, symbols, sources and hardware. It
+exports whole programs, finds where an address is used and which blocks are never called, changes a block through its STL
+source and prepares the migration to TIA Portal. The project is backed up before the first write.
+
+- Tested on trial projects with STEP 7 V5.7 SP2. V5.5, V5.6 and the connection to a CPU are not tested yet.
+- Importing an STL source makes STEP 7 rewrite its auxiliary `ApiLog` folder in every project on its list, not only in
+  the open one. The module says so before the first import and backs the folders up.
+- With the Claude app for Windows, start `STEP7_most.bat` first and leave its window open.

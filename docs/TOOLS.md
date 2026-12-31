@@ -1,7 +1,7 @@
 # TIA MCP tool reference
 
-Version 2.28.1: 607 tools, 273 of them can change the project (marked **W**). Every other tool only reads.
-The separate SIMATIC AX (23) and WinCC V8 (14, preview) modules are listed at the end.
+Version 2.29.0: 609 tools, 274 of them can change the project (marked **W**). Every other tool only reads.
+The separate SIMATIC AX (23), WinCC V8 (14, preview) and STEP 7 V5.x (27, preview) modules are listed at the end.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.
 
@@ -616,6 +616,14 @@ The I/O checklist ticks itself off: inputs from the Web API or PLCSIM (time, who
 |---|---|---|
 | `tia_io_test` | **W** | Live I/O test during commissioning: the I/O checklist ticks itself off (time, who, value), XLSX protocol. |
 
+## Automatic test on a running PLC (1)
+
+Writes to DBs, bit memory and outputs, checks the result and restores all values; PLCSIM, Web API or S7+. A real PLC only when the user allows and confirms it.
+
+| Tool | | Description |
+|---|---|---|
+| `tia_plc_test` | **W** | Automatic test of the program on a running PLC: writes values to DBs, bit memory (M) and outputs, waits, checks the result and finally restores every written variable (also after an error, a cancel or a met stop_if). |
+
 ## Hardware – modules (5)
 
 Free slots, moving and copying modules, swapping for another type while keeping the configuration, module description.
@@ -785,7 +793,7 @@ Startdrive: motor data and motor codes, function modules, security, the safety a
 | `tia_drive_online` |  | Online drive (Startdrive online): status and parameters read directly from the drive; an offline drive returns NotOnline. |
 | `tia_drive_online_action` | **W** | Online actions on a drive: copy RAM to ROM for all drive objects, or factory reset (only with confirm=True on explicit user request). |
 | `tia_drive_safety_acceptance` | **W** | Safety Integrated acceptance test of a drive (TIA V21): select/deselect test functions (STO, SS1, SLS…), reset the selection and write the test protocol to a file. |
-| `tia_drive_security` | **W** | Security of 3rd-generation SINAMICS drives (S200, S210 6SL5, G220): switch user management (UMAC) and drive data encryption (DDE, needs a password that is never stored or logged). |
+| `tia_drive_security` | **W** | Security of 3rd-generation SINAMICS drives (S200, S210 6SL5, G220): switch user management (UMAC) and drive data encryption (DDE; password via password_file, "ask" = window for the user, or password_env; never stored or logged). |
 
 ## Drives – firmware and parameter transfer (6)
 
@@ -1137,7 +1145,7 @@ Licence activation, checking and installing signed updates, rollback.
 | `tia_update_install` | **W** | Downloads and installs the new TIA-MCP version (vendor signature check, backup, license/settings preserved). |
 | `tia_update_rollback` | **W** | Restores TIA-MCP to the version before the last update (from the backup in backups/). |
 
-## Order and HMI generators (7)
+## Order and HMI generators (8)
 
 An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, and alarms from DB member comments.
 
@@ -1150,6 +1158,7 @@ An order from library modules (BA Standard or your own set) in one plan HW → P
 | `tia_order_plan` |  | Prepares ONE PLAN for approval from the order (nothing is written until the user approves): with_hw=True creates the HW from the proposal (CPU, ET 200SP, modules – order numbers checked in the TIA catalog), then I/O PLC tags, (library_sc… |
 | `tia_order_preview` |  | Order generator preview (read-only): from the order (order_path = XLSX from tia_order_template, or order = {project, areas, devices: [{tag, module, desc, area, station, signals: {role: address \| auto \| tag}, params}], io}) shows the prop… |
 | `tia_order_template` |  | Order input template (XLSX) for the generator: sheets Projekt, Celky (process units A10, A20…), Zařízení (tag, module, description, unit, signals role=address or auto, parameters), IO (optional I/O list), Moduly (modules of the set and t… |
+| `tia_saf` |  | Siemens Automation Framework (AF, V2.2 and V3.0): checks a project against it and builds a skeleton. |
 
 ## Scheduled project backup (1)
 
@@ -1279,3 +1288,37 @@ Separate MCP server `wincc_server.py` on top of the WinCC V8 REST API (Connectiv
 | `wincc_alarm_review` |  | Checks alarms: missing or duplicate texts, missing classes, unused classes, limits on missing tags. |
 | `wincc_tag_review` |  | Checks tags: problematic names, duplicate PLC addresses, unused connections, references to missing tags. |
 | `wincc_vs_plc` |  | Compares WinCC tags with the PLC tags in TIA Portal: symbols or addresses missing in the PLC and the other way round. |
+
+## STEP 7 V5.x module, preview (27)
+
+Separate MCP server `step7_server.py` on top of the Command Interface of an installed STEP 7 V5.x. Tested with V5.7 SP2 on trial projects; V5.5, V5.6 and the tools that access the CPU are not tested yet.
+
+| Tool | | Description |
+|---|---|---|
+| `step7_status` |  | Connection to STEP 7 V5.x: installation, running SIMATIC Manager, write mode and allowed access to the CPU. |
+| `step7_probe` |  | Saves a description of the installed STEP 7 interface and says which tools will not work on this version. Changes nothing. |
+| `step7_projects` |  | Projects known to SIMATIC Manager (name, path, comment). |
+| `step7_project_tree` |  | Stations, S7 programs, their CPUs and the number of blocks and sources. |
+| `step7_blocks` |  | Blocks of a program with their properties and symbols; `online=True` reads them from the CPU. |
+| `step7_read_block` |  | Source of a block (STL) from the project, optionally with a conversion to SCL for TIA Portal. LAD and FBD blocks are returned as STL. |
+| `step7_symbols` |  | Symbol table of the program. |
+| `step7_sources` |  | Files in the Sources folder and their text. |
+| `step7_export_program` |  | Saves a program to a folder: every block as .awl, symbols and sources. The analysis tools work on this folder without STEP 7. |
+| `step7_export_hw` |  | Exports the hardware configuration of a station (.cfg) with a list of modules, article numbers, firmware and I/O addresses. |
+| `step7_where_used` |  | Where a symbol, address or block is used, including overlaps (M 10.3 and MW 10); read, write, call or parameter. |
+| `step7_call_structure` |  | Call tree from the OBs, blocks that are never called and called blocks missing in the export. |
+| `step7_addresses` |  | Used and free addresses, timers, counters and block numbers; operands without a symbol and unused symbols. |
+| `step7_compare` |  | Compares two exported programs by meaning; mnemonics, symbolic or absolute notation and spaces make no difference. |
+| `step7_to_tia` |  | Converts an export to sources for TIA Portal (SCL, STL, DBs, UDTs, PLC tags) with a migration report. |
+| `step7_online_compare` |  | Compares blocks in the project with blocks in the CPU by checksum, length and time of change. Read-only. |
+| `step7_cpu_state` |  | Operating state of the CPU. Read-only. |
+| `step7_backup` |  | ZIP of the whole STEP 7 project folder. |
+| `step7_create_project` | **W** | Creates a new STEP 7 project, optionally with an S7 program without a station. |
+| `step7_import_source` | **W** | Imports an STL source, compiles it to blocks and reads them back for comparison; preview by default. |
+| `step7_import_symbols` | **W** | Imports a symbol table; the preview shows new, changed and conflicting symbols. |
+| `step7_import_hw` | **W** | Imports a station from an exported hardware configuration (.cfg). |
+| `step7_copy_blocks` | **W** | Copies blocks between programs and projects; existing blocks are overwritten only on request, after a backup. |
+| `step7_delete_blocks` | **W** | Deletes blocks from the project (not from the CPU) after a backup. |
+| `step7_download` | **W** | Downloads chosen blocks to the CPU. Off by default; needs a one-time token and the program name typed again. No F-blocks or system data. |
+| `step7_upload` | **W** | Uploads chosen blocks from the CPU to the project after a backup of the overwritten blocks. |
+| `step7_cpu_control` | **W** | STOP, cold restart or restart of the CPU, with the same safeguards as the download. Memory reset is not offered. |

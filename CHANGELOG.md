@@ -2,6 +2,80 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.29.0 – 31 December 2026
+
+Safeguards the AI cannot change, a small default tool set, SCL versions compared cycle by cycle, your own web pages in
+the S7-1500, an automatic test on a running PLC, the Siemens Automation Framework, a preview of a STEP 7 V5.x
+module and a larger PNscope that now also speaks English and German.
+
+- **Project rules the AI cannot change:** protected objects such as F-blocks, forbidden tools and a ban on touching a
+  real PLC, for one project or for all. Only a person can change them in the web interface, optionally with an
+  administrator password. They apply to every client, to background jobs and to the separate modules.
+- **Passwords stay out of the chat:** with `password_file="ask"` you type the password into a window on your computer.
+- **Write log with a hash chain:** later edits, deleted, inserted or reordered lines are detected.
+- **44 tools by default instead of all 609.** The model finds the others with `tia_find_tools` and runs them with
+  `tia_call_tool`. The first prompt measured about 12,000 tokens instead of about 160,000. A profile you chose earlier
+  does not change; the full set comes back with `TIA_MCP_PROFILE=full`.
+- **`tia_scl_test(compare_with=…)`** runs the old and the new version of an SCL block side by side on the PC and reports
+  every cycle in which they differ, before the change is imported into the project.
+- **Your own web pages in the S7-1500** over the CPU Web API, at runtime and without TIA Portal: preview with checks,
+  backup of the existing application, approval by a person (`tia_cpu_service_write`, action `webapp_deploy`).
+- **`tia_plc_test`, automatic test on a running PLC:** writes values to DBs, bit memory and outputs, waits, checks how the
+  program reacts and restores the original values, even after an error or a cancel. Runs in PLCSIM Advanced and on a real
+  PLC over the Web API or S7+. A real PLC is off until the user turns it on, and every preview has to be confirmed.
+- **Confirming a write to a running PLC** (`tia_plc_live_write`) now shows the address of the PLC next to its name.
+- **`tia_saf`:** checks a PLC program against the Siemens Automation Framework V2.2 and V3.0 and prepares a skeleton of
+  units and equipment modules as a plan for approval.
+- **STEP 7 V5.x module, preview** (27 tools, separate server) for the S7-300 and S7-400: reads projects, exports programs,
+  finds the use of addresses and blocks that are never called, changes blocks through STL sources and prepares the
+  migration to TIA Portal. Writing to the project is previewed and backed up; access to the CPU is off by default.
+  Tested on trial projects with STEP 7 V5.7 SP2.
+- **Before you use the STEP 7 module:** importing an STL source makes STEP 7 rewrite its auxiliary `ApiLog` folder in
+  every project on its list, not only in the open one. The module says so before the first import and backs the folders
+  up. With the Claude app for Windows, start `STEP7_most.bat` first.
+- **PNscope in English and German,** with up to 20 PLCs connected at once: signals of different PLCs in one chart, one
+  list of alarms and a log of connection outages. Variables are picked from an expandable tree with live values.
+- **PNscope previews:** reading PLCs of other brands (Beckhoff TwinCAT, OPC UA, Modbus TCP, Teco Tecomat, AMiT over
+  Modbus TCP, Rockwell ControlLogix and CompactLogix, Mitsubishi MELSEC), data collection with downtime and program
+  change tracking, a PROFINET network watchdog, and finding out why an output is off, also on a tablet. They have been
+  tested only against simulators and test servers.
+- **Machine software passport,** a new application installed with TIA MCP: for each machine it records the software
+  versions, who changed them, when and why, compares blocks between versions and issues the passport as a PDF in Czech,
+  English or German. It supports the work on Regulation (EU) 2023/1230 and is not an assessment or proof of conformity.
+  Its screens are in Czech only for now.
+- **TIA Portal V21.1, found in live tests:** `.ap21_1` projects and `.zap21_1` archives, WinCC Unified text and graphic
+  lists, and clearer errors for the hardware import, which V21.1 allows only into an empty project.
+- **SCL compile errors** now point to the right line, also in the VS Code extension 0.1.1. Named constants no longer
+  disappear from the code that is read, and `tia_generate_state_machine` works with SCL blocks from TIA Portal.
+- **Fixed when reading SCL blocks:** built-in functions such as `LIMIT`, `ABS` or `REAL_TO_INT` no longer lose their name.
+- **Fixed with PLCSIM Advanced:** stepping runs exactly the number of cycles you ask for, and `tia_download_run_check` no
+  longer promises a download without reinitialization when it cannot tell whether the block allows it.
+- **Minimum cycle time of a CPU:** `tia_set_object_property` refuses to write it, because the write closed TIA Portal V21.
+- **WinCC Comfort tags of the type `String`** are refused before the import, because TIA Portal closes itself after
+  rejecting such a file and unsaved changes would be lost.
+- **Batch import into a Comfort panel** (`tia_hmi_comfort_import_all`) stops at a file that TIA Portal rejects while closing
+  itself, and names the file, the reason and the files that were not imported.
+- **Breaking change:** `tia_drive_security` and `tia_hmi_unified_screenshots` no longer take `password`. Use
+  `password_file` or `password_env`.
+- **Drive migration:** `tia_drive_migrate` has a rule for every parameter of MICROMASTER 420, 430 and 440, reads real
+  exports from STARTER 5.7 and checks values against the ranges of the G120. Tested on complete exports and by offline
+  writes in TIA Portal V21, not on a real drive.
+- **Writing drive parameters:** writing an integer such as `p1300` could close TIA Portal V21. Values are now sent in the
+  type the parameter has, and `tia_drive_set_params` reports values that Startdrive did not accept.
+- **Fixed in `tia_drive_migrate`:** the current limit P0640 of a MICROMASTER 4 is a percentage and is now converted to
+  amps. If you migrated such a drive with an earlier version, check p0640 in the new drive.
+- **Fixed in the firmware vulnerability check:** fixed firmware versions are no longer reported, and advisories issued
+  only for a product family are found.
+- **Importing HMI screens and tag tables:** when TIA Portal rejects the file, the error names the object, the property
+  and the line. For an unknown data type of a WinCC Comfort tag it gives the right one (`WString` instead of `String`)
+  and lists all tags with the same mistake.
+
+The automatic test and PNscope with two PLCs were tested in PLCSIM Advanced V8.0. Not yet tested on real equipment: these
+two, uploading web pages to a CPU and the connection of the STEP 7 module to a CPU. STEP 7 V5.5 and V5.6 are not tested
+either.
+
+609 tools (2 new), 274 of them can change the project.
+
 ## 2.28.1 – 23 December 2026
 
 Bugfix release for 2.28.0.

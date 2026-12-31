@@ -5,8 +5,9 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **607 tools** in version 2.28.1, 273 of them can change the project, the rest only read
-- Separate modules for **SIMATIC AX** (23 tools) and **WinCC V8** classic (14 tools, preview)
+- **609 tools** in version 2.29.0, 274 of them can change the project, the rest only read
+- Separate modules for **SIMATIC AX** (23 tools), **WinCC V8** classic (14 tools, preview) and **STEP 7 V5.x**
+  (27 tools, preview)
 - Runs **locally on your Windows computer**, next to TIA Portal
 - **Every write is backed up first**, logged and can be rolled back
 - Reading and analysis are **free**; writing needs a PRO licence (free 7-day trial)
@@ -143,6 +144,7 @@ More in [skills/README.md](skills/README.md).
 | Device wiring and manuals | 1 | Siemens manuals of I/O modules, PLCs and drives downloaded to this PC after you agree to the Siemens terms: picture of the wiring page, the diagnostics table row, cause and remedy of a drive fault, hints for the program. Nothing is bundled or uploaded. |
 | Online CPU service, PRONETA and SAT | 4 | CPU Web API: overview, syslog, memory card, I&M, backup and restore (restore only via an approved plan), online F-signature versus the project, network scan with PRONETA Professional and the SAT SDK. |
 | Live I/O test during commissioning | 1 | The I/O checklist ticks itself off: inputs from the Web API or PLCSIM (time, who, value), outputs only after a human confirms, XLSX protocol. |
+| Automatic test on a running PLC | 1 | Writes to DBs, bit memory and outputs, checks the result and restores all values; PLCSIM, Web API or S7+. A real PLC only when the user allows and confirms it. |
 | HMI – Unified layers, screens as YAML and navigation | 5 | Object order (z-order) and screen layers: reading, bring to front and send to back, moving to a layer, hiding a layer; export and import of whole screens as YAML (changes from TIA Portal V21.1); navigation generator (menu buttons, screen windows, function keys) and analysis of a screen export. |
 | Language conversion (LAD/FBD ↔ SCL, VB → JS) | 2 | LAD/FBD block to SCL (and SCL to LAD/FBD where possible) as a new block next to the original, with compilation and interface comparison; Comfort VB scripts to Unified JavaScript with places marked for the AI and a syntax check. |
 | HMI – Unified script review and custom widgets | 3 | Review of screen and global module JavaScript, offline test of module functions in Node.js with a runtime mock, a Custom Web Control skeleton and a dynamic SVG widget from a description. |
@@ -152,7 +154,7 @@ More in [skills/README.md](skills/README.md).
 | SCL formatting by company style | 1 | Indentation, keyword case and spacing in SCL by the company style (default matches sources from TIA), diff preview, writing back to the block and code metrics. |
 | Workspace for VS Code | 1 | The PLC program as source files (SCL, DBs, UDTs, tags) in a folder for VS Code and git: edit in the editor, push back to TIA with compilation and errors right on the lines, collision check against changes in TIA and a backup. |
 | Programmer convenience | 8 | Opening a block or table in the TIA editor, a compile-fix loop with error causes and code snippets, bulk renaming in one transaction, project notes for the AI and magic numbers to constants. |
-| Order and HMI generators | 7 | An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, and alarms from DB member comments. |
+| Order and HMI generators | 8 | An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, alarms from DB member comments, and the Siemens Automation Framework check and skeleton. |
 | TIA Portal V21.1 features | 21 | Project version from ProjectInfo.txt, project check and repair, S7-1500 multicore and MUTEX, download-in-RUN estimate, hardware comparison from SIMATIC SD, Unified recipes and objects from the library, PLC firewall and secrets, CRA / IEC 62443 check, OPC UA client, F-I/O wiring tests, library translations and Startdrive V21.1. |
 | Tags in Excel, blocks and animations | 3 | PLC tag tables to Excel and back, creating a block in any language with one tool and ready-made WinCC Unified object animations (visibility, colour, movement). |
 | Automation and block patterns | 3 | Recovery after a TIA Portal crash, a nightly project check via Windows Task Scheduler and a library of proven SCL block patterns. |
@@ -170,6 +172,8 @@ Full list with a description of every tool: [docs/TOOLS.md](docs/TOOLS.md).
 
 - A local client may write after installation. Every write first saves a backup, is recorded in the audit log and
   can be rolled back. If an existing object cannot be backed up, the write is not performed.
+- Project rules protect objects such as F-blocks, forbid chosen tools and can rule out any access to a real PLC. Only a
+  person can change them in the web interface; the AI cannot.
 - The read-only lock is switched on by the user and survives restarts. Only a person at the computer can lift it.
 - Multi-step changes are prepared as a plan and run only after your approval.
 - Remote clients get read-only tools until you allow writes.
