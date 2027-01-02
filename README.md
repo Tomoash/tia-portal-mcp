@@ -5,7 +5,7 @@ Siemens TIA Portal V17 to V21.1 through the TIA Openness interface. You describe
 agent does it in your project: PLC blocks, tags, hardware, WinCC Unified, alarms, translations, code review and
 documentation.
 
-- **609 tools** in version 2.29.0, 274 of them can change the project, the rest only read
+- **611 tools** in version 2.30.0, 275 of them can change the project, the rest only read
 - Separate modules for **SIMATIC AX** (23 tools), **WinCC V8** classic (14 tools, preview) and **STEP 7 V5.x**
   (27 tools, preview)
 - Runs **locally on your Windows computer**, next to TIA Portal
@@ -134,6 +134,7 @@ More in [skills/README.md](skills/README.md).
 | Offline help | 1 | Search in the bundled TIA-MCP documentation without internet – for local models and offline operation. |
 | Long-running background jobs | 1 | Importing dozens of sources, compiling large PLCs and HMIs and saving in a separate process that survives a server restart; job status and cancellation. |
 | Core, safeguards and project | 35 | TIA connection, status, snapshots and restore, plans with approval, write mode, search, diagnostics. |
+| Project without TIA Portal | 1 | Reads a V15.1 to V21.1 project, archive or global library straight from its files: blocks, tags, hardware, screens and the content of WinCC Unified faceplates, search, source export and pictures of screens. The project is not changed. |
 | Backup vs. project diff | 1 | What changed since the pre-write backup – diff against the current state of the block, UDT, table or HMI. Writes nothing. |
 | Git and CI | 4 | Repository with a remote (GitHub, GitLab, Azure DevOps, Gitea), pipeline template, automatic checks with JUnit output, run history and versioned releases with a tag. |
 | Standard and project portfolio | 6 | Checking the project against the company standard (naming, languages, library with versions) and the company project portfolio with status. |
@@ -154,7 +155,7 @@ More in [skills/README.md](skills/README.md).
 | SCL formatting by company style | 1 | Indentation, keyword case and spacing in SCL by the company style (default matches sources from TIA), diff preview, writing back to the block and code metrics. |
 | Workspace for VS Code | 1 | The PLC program as source files (SCL, DBs, UDTs, tags) in a folder for VS Code and git: edit in the editor, push back to TIA with compilation and errors right on the lines, collision check against changes in TIA and a backup. |
 | Programmer convenience | 8 | Opening a block or table in the TIA editor, a compile-fix loop with error causes and code snippets, bulk renaming in one transaction, project notes for the AI and magic numbers to constants. |
-| Order and HMI generators | 8 | An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, alarms from DB member comments, and the Siemens Automation Framework check and skeleton. |
+| Order and HMI generators | 9 | An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, alarms from DB member comments, HMI tags for a whole data block, and the Siemens Automation Framework check and skeleton. |
 | TIA Portal V21.1 features | 21 | Project version from ProjectInfo.txt, project check and repair, S7-1500 multicore and MUTEX, download-in-RUN estimate, hardware comparison from SIMATIC SD, Unified recipes and objects from the library, PLC firewall and secrets, CRA / IEC 62443 check, OPC UA client, F-I/O wiring tests, library translations and Startdrive V21.1. |
 | Tags in Excel, blocks and animations | 3 | PLC tag tables to Excel and back, creating a block in any language with one tool and ready-made WinCC Unified object animations (visibility, colour, movement). |
 | Automation and block patterns | 3 | Recovery after a TIA Portal crash, a nightly project check via Windows Task Scheduler and a library of proven SCL block patterns. |

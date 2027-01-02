@@ -19,6 +19,10 @@ description: "Use for WinCC Unified HMI work – screens, items, dynamization, s
   SIMULATION connected to PLCSIM; then `tia_hmi_test_run(confirm_simulation=True, plan_path=…)` and follow
   `tia_job_status`. A NotSimulation refusal means a runtime at the machine – explain it. Finally the verdict, errors
   and the protocol path.
+* Appearance against a reference: once the user confirms that the screens look right in the simulation,
+  `save_references=True`; later runs compare them and the protocol shows the difference with a slider. Overwrite a
+  reference only with consent (`screens` = only the changed ones). Without a simulation:
+  `tia_snapshot_diff(…, save_to='….html')` shows the screen before the write and now.
 
 Note: large drawings take time – go screen by screen. When a tool returns `TiaDisconnected`, TIA crashed: do not
 call it again, wait until the user opens the project (the server reconnects by itself).

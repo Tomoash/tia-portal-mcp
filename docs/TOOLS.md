@@ -1,6 +1,6 @@
 # TIA MCP tool reference
 
-Version 2.29.0: 609 tools, 274 of them can change the project (marked **W**). Every other tool only reads.
+Version 2.30.0: 611 tools, 275 of them can change the project (marked **W**). Every other tool only reads.
 The separate SIMATIC AX (23), WinCC V8 (14, preview) and STEP 7 V5.x (27, preview) modules are listed at the end.
 
 Generated from the product's own tool list. A searchable version is at <https://benesl-automation.cz/en/tia-mcp/nastroje/>.
@@ -102,7 +102,7 @@ Reading blocks and DBs, cross references, call hierarchy, comparison.
 | `tia_block_interface` |  | Block/DB/UDT interface as a tree {section: [members]} (flat=True: a flat list with path, type, start value). |
 | `tia_block_networks` |  | LAD/FBD networks of the block → [{index, title, comment, language, logic[]}]; full=True adds parts (operands, instance) and wires for precise analysis. |
 | `tia_check_scl_instructions` |  | SCL check without writing: finds calls that are neither a system instruction, a project block nor a <TYPE>_TO_<TYPE> conversion (typically invented functions), with 'did_you_mean' suggestions; with device_name it also knows project… |
-| `tia_get_cross_references` |  | Cross references of a block or PLC tag (Openness CrossReferenceService). |
+| `tia_get_cross_references` |  | Cross references of a block or PLC tag (Openness CrossReferenceService), also of a DB member ('"DB".Motor.Run'). |
 | `tia_list_blocks` |  | PLC block list (name, type, folder path). |
 | `tia_list_data_types` |  | List of the PLC data types (UDTs) of a device. |
 | `tia_list_tag_tables` |  | List of the PLC tag tables of a device, including those in groups (path 'Group/Table'). |
@@ -164,7 +164,7 @@ Screens, items, faceplates, scripts, tags, Comfort → Unified migration, screen
 | `tia_hmi_unified_tags` |  | WinCC Unified HMI tags (name, type, PLC tag, connection). |
 | `tia_hmi_unified_tags_ex` |  | Unified HMI tags with type, address, connection, TagType (Simple/UDT/Array), optionally UDT members. |
 | `tia_hmi_unified_transform` | **W** | Bulk movement of objects: mode 'shift' (by dx,dy) \| 'center_h' \| 'center_v' \| 'center' (center the content's bounding box on the screen). |
-| `tia_hmi_unified_update_faceplate_versions` | **W** | Switches containers of a given type (or all) to version to_version (default latest); the interface is preserved. |
+| `tia_hmi_unified_update_faceplate_versions` | **W** | Switches containers of a given type (or all) to version to_version (default latest released); the interface is preserved. |
 | `tia_import_hmi_screen` | **W** | Imports a WinCC Comfort / Advanced screen from XML (format of tia_export_hmi_screen). |
 | `tia_import_hmi_tag_table` | **W** | Imports a WinCC Comfort / Advanced HMI tag table from XML (format of tia_export_hmi_tag_table); an existing table with the same name is overwritten (snapshot first). |
 | `tia_list_hmi_screens` |  | List of the screens of a WinCC Comfort / Advanced panel (classic HMI), including folders. |
@@ -761,7 +761,7 @@ Reading and writing tags, active and logged alarms and logged values of a runnin
 | `tia_hmi_rt_logged_values` |  | Logged values from the archive of a WinCC Unified runtime (GraphQL loggedTagValues): logging_tags = 'Tag:LoggingTag' (max 50), start / end = ISO 8601 (no zone = local time) or relative '-15m', '-2h', '-1d', 'now'; max_values (default… |
 | `tia_hmi_rt_pipe` | **W** | WinCC Unified Open Pipe – fallback without GraphQL on the PC with the runtime (pipe \\.\pipe\HmiRuntime, user in the group "SIMATIC HMI"). |
 | `tia_hmi_rt_read` |  | Current tag values from a RUNNING WinCC Unified runtime (GraphQL tagValues): value, quality (GOOD_CASCADE, BAD/NOT_CONNECTED…) and timestamp; an error on one tag does not stop the others (errors). |
-| `tia_hmi_rt_status` |  | Connects to a RUNNING WinCC Unified runtime (PC Runtime or simulation) via GraphQL: logs in a UMC user and returns the endpoint, the user and their groups, session expiry and the certificate fingerprint (cert_sha256). |
+| `tia_hmi_rt_status` |  | Connects to a RUNNING WinCC Unified runtime (PC Runtime or its simulation, not a panel) via GraphQL: logs in a UMC user and returns the endpoint, the user and their groups, session expiry and the certificate fingerprint (cert_sha256). |
 | `tia_hmi_rt_watch` |  | Watches tags of a running WinCC Unified runtime for duration_s (max 3600 s), reading every interval_s (min 0.2 s): number of samples and changes, min/max/last value per tag, list of changes (time, tag, from → to) and optionally a CSV… |
 | `tia_hmi_rt_write` | **W** | Writes tag values to a RUNNING WinCC Unified runtime (GraphQL writeTagValues); a tag connected to the PLC changes the value in the PLC. |
 
@@ -955,6 +955,14 @@ TIA connection, status, snapshots and restore, plans with approval, write mode, 
 | `tia_ui_dialogs` |  | Open dialogs in TIA Portal that block Openness (the main window is disabled). |
 | `tia_where_used` |  | Where a symbol (tag, DB, block, #variable) is used – via the index (fast, offline), searches the symbol text. |
 
+## Project without TIA Portal (1)
+
+Reads a V15.1 to V21.1 project, archive or global library straight from its files: blocks, tags, hardware, screens and the content of WinCC Unified faceplates, search, source export and pictures of screens. The project is not changed.
+
+| Tool | | Description |
+|---|---|---|
+| `tia_offline_project` |  | Reads a TIA Portal project (V15.1–V21.1) straight from its files, without a running or even installed TIA Portal; never changes the project. |
+
 ## Backup vs. project diff (1)
 
 What changed since the pre-write backup – diff against the current state of the block, UDT, table or HMI. Writes nothing.
@@ -1145,7 +1153,7 @@ Licence activation, checking and installing signed updates, rollback.
 | `tia_update_install` | **W** | Downloads and installs the new TIA-MCP version (vendor signature check, backup, license/settings preserved). |
 | `tia_update_rollback` | **W** | Restores TIA-MCP to the version before the last update (from the backup in backups/). |
 
-## Order and HMI generators (8)
+## Order and HMI generators (9)
 
 An order from library modules (BA Standard or your own set) in one plan HW → PLC → HMI, rules generating the HMI from the PLC program with safe regeneration, and alarms from DB member comments.
 
@@ -1154,6 +1162,7 @@ An order from library modules (BA Standard or your own set) in one plan HW → P
 | `tia_alarms_from_db_comments` | **W** | WinCC Unified discrete alarms from comments of Bool DB members (also in structs, multi-instances and arrays – an array element has its own comment, otherwise the array comment + index). |
 | `tia_hmi_rules_apply` | **W** | Generates or regenerates WinCC Unified HMI from rules (tia_hmi_rules_preview): HMI tags to DB members (Connection + PlcTag), widgets / faceplates with interface bound to tags, labels and values on screens (a missing screen is created). |
 | `tia_hmi_rules_preview` |  | Rules for generating HMI from the PLC program (SiVArc replacement for WinCC Unified), read-only: rule = "instance of FB type X → widget / faceplate on screen Z (grid position), interface to HMI tags, HMI tags to a DB member". |
+| `tia_hmi_tags_from_db` | **W** | HMI tags for all members of a data block in one step, WinCC Unified and Comfort/Advanced. |
 | `tia_modules` |  | Device module sets for the order generator (module = FB type from a library + signals, parameters, feature bits, HMI). |
 | `tia_order_plan` |  | Prepares ONE PLAN for approval from the order (nothing is written until the user approves): with_hw=True creates the HW from the proposal (CPU, ET 200SP, modules – order numbers checked in the TIA catalog), then I/O PLC tags, (library_sc… |
 | `tia_order_preview` |  | Order generator preview (read-only): from the order (order_path = XLSX from tia_order_template, or order = {project, areas, devices: [{tag, module, desc, area, station, signals: {role: address \| auto \| tag}, params}], io}) shows the prop… |

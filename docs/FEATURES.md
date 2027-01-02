@@ -1,6 +1,6 @@
 # What TIA MCP can do
 
-TIA MCP 2.29.0 gives an AI assistant 609 tools for a live Siemens TIA Portal project. Below are the tasks people use it
+TIA MCP 2.30.0 gives an AI assistant 611 tools for a live Siemens TIA Portal project. Below are the tasks people use it
 for most, with screenshots from real demo projects. Screenshots of the TIA MCP web interface show the Czech interface;
 it is also available in English, German and Polish.
 
@@ -75,6 +75,23 @@ the AI so that only a person approves.
 You choose protected objects such as F-blocks, tools the AI must not use and whether a real PLC may be touched at all.
 Only a person can change these rules in the web interface, optionally with an administrator password. When a tool needs
 a password, you type it into a window on your computer, so it never appears in the chat.
+
+## Read a project without TIA Portal
+
+A project, archive or global library is read straight from its files, even on a computer without TIA Portal: blocks,
+types, tags, hardware, screens, alarms and scripts, with search and source export. Two to twelve versions are compared
+by content, line by line, and changed screens are drawn before and after the change. The project is never changed and
+know-how protected blocks stay closed. Verified on V19 to V21.1; V15.1 to V18 can be read with a warning.
+
+## What to test again after a change
+
+For a changed block the AI lists the affected unit tests, virtual FAT cases, HMI tests, FAT and SAT protocol lines and
+customer requirements, each with the reason and the last result, and marks requirements that no test covers.
+
+## FAT and SAT reports
+
+Checklists and an I/O test pre-filled from the project, defects with photos, a signature and a PDF, on the computer or in
+the browser of a tablet on the same network. A person always enters the result. Not yet tested on a real tablet.
 
 ## Your projects and company standard
 

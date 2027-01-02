@@ -2,6 +2,45 @@
 
 Main new features only. Full release notes: <https://benesl-automation.cz/en/tia-mcp/novinky/>
 
+## 2.30.0 – 2 January 2027
+
+Projects and the program in the PLC are read without TIA Portal, versions of a project are compared line by line, and
+errors reported by customers are fixed.
+
+- **Projects without TIA Portal (`tia_offline_project`):** reads a project, archive or global library from V19 to V21.1
+  straight from its files, even if TIA Portal is not installed. Blocks, types, tags, hardware, screens, alarms and
+  scripts, search, source export and pictures of screens, including the content of WinCC Unified faceplates. V15.1 to V18
+  and STEP 7 V5.x projects can be read too, with a warning or as STL. The project is not changed.
+- **Comparing two to twelve project versions** by content, not by time, in `tia_offline_project` and PNscope: blocks, start
+  values, types, tags, hardware and screens drawn before and after the change. Reports in HTML, PDF and Excel.
+- **PNscope: does the PLC match the backup?** Reads the program from an S7-1500 or S7-1200 and compares it with an archive
+  or project, and shows the block code with live values. Nothing is written to the PLC. Tested on PLCSIM Advanced with a
+  CPU 1513-1 PN, not yet on a real PLC.
+- **PLC values against the start values in the project,** so you know what a download would overwrite.
+- **HMI tags from a whole data block (`tia_hmi_tags_from_db`)** for WinCC Unified and Comfort, including structures, UDTs
+  and arrays. It shows a preview first, and running it again adds only the new members. Tested in TIA Portal V21 and V21.1.
+- **What to test again after a change (`tia_change_impact`):** unit tests, virtual FAT cases, HMI tests, FAT and SAT
+  protocol lines and customer requirements, each with the reason and the last result.
+- **FAT/SAT reports in the browser,** a new application: checklists and an I/O test pre-filled from the project, defects
+  with photos, a signature and a PDF. Not yet tested on a real tablet.
+- **HMI test against a reference:** `tia_hmi_test_run` with `save_references=True` stores screenshots, later runs show what
+  moved or disappeared on the screens.
+- **PNscope preview: network inventory and vulnerabilities.** Devices and modules with firmware versions compared with
+  Siemens ProductCERT advisories and the CISA KEV catalogue. Not yet tested on a real network.
+- **Importing into a WinCC Comfort panel:** when TIA Portal rejects the file, the error names the tag or element, the line
+  and the fix, also inside a transaction and a plan. A file that is clearly broken is not sent to TIA Portal.
+- **Fixed in `tia_edit_block`:** editing a data block or a UDT ended with an export error.
+- **Fixed when exporting Comfort screens and tag tables:** after "Access to a disposed object" the export is repeated, and
+  if that does not help, the error says what to close.
+- **Fixed with WinCC Unified panels of an older version:** reading HMI tags or runtime settings of a panel older than
+  TIA Portal itself closed TIA Portal. Tested in V19, V20 and V21.1.
+- **Fixed in cross references and diagnostics:** variables in a global DB were reported as never written.
+- **Fixed in the live Unified panel:** a denied access no longer looks like an empty result, acknowledging alarms works on
+  PC Runtime, and `tia_hmi_runtime_control` stops the simulation.
+- **PROFINET scan:** a station is queried only through the network adapter it answered on.
+
+611 tools (2 new), 275 of them can change the project.
+
 ## 2.29.0 – 31 December 2026
 
 Safeguards the AI cannot change, a small default tool set, SCL versions compared cycle by cycle, your own web pages in
